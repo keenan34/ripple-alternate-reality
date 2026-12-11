@@ -54,9 +54,9 @@
     justify-content: center;
   }
 
-  /* Hero & readable 2-column starting five (fits cleanly inside 390px) */
+  /* Hero & single-line 5-column starting five (compact, fits inside 390px) */
   .campaign-hero {
-    padding-block: var(--space-5);
+    padding-block: var(--space-3);
   }
 
   .campaign-hero-content {
@@ -64,22 +64,68 @@
   }
 
   .campaign-hero-content h1 {
-    font-size: 1.65rem;
-    line-height: 1.15;
+    font-size: 1.45rem;
+    line-height: 1.12;
+  }
+
+  .campaign-deadline {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .campaign-roster {
+    margin-top: var(--space-3);
+  }
+
+  .campaign-roster > p {
+    margin-bottom: var(--space-2);
   }
 
   .starting-five {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
   }
 
-  .starting-five article:last-child {
-    grid-column: 1 / -1;
+  .starting-five article {
+    border: 0;
+    background: transparent;
   }
 
   .starting-five article > a {
-    padding: var(--space-2) var(--space-3);
-    gap: var(--space-2);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  .starting-five article > a:hover {
+    background: transparent;
+  }
+
+  .player-avatar,
+  .starting-five .player-position {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .starting-five article > a > span {
+    width: 100%;
+    gap: 1px;
+  }
+
+  .starting-five article strong {
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+
+  .starting-five .starter-meta {
+    font-size: 0.62rem;
+    line-height: 1.1;
+  }
+
+  .starting-five .starter-meta > span:first-child {
+    display: none;
   }
 
   .bench-panel-shell {
@@ -247,18 +293,23 @@
   /* Focus Shell: non-sticky stepper, edge-to-edge breathing room */
   .campaign-focus-shell {
     width: calc(100% - 2rem);
-    padding-block: var(--space-4) var(--space-7);
+    padding-block: var(--space-3) var(--space-6);
   }
 
   .campaign-stepper {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: 100%;
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .campaign-stepper button {
     justify-content: center;
+  }
+
+  .focus-decision-intel {
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
   }
 
   .focus-stage {
@@ -286,14 +337,14 @@
   }
 
   .focus-strategy-list {
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    gap: 0;
+    margin-top: var(--space-3);
   }
 
   .focus-strategy-list > button {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-3);
-    padding: var(--space-3);
+    padding: 0.6rem 0.4rem;
   }
 
   .focus-strategy-list > button > svg {

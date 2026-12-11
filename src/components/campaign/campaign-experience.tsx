@@ -189,6 +189,24 @@ const depthChartPlayerProfiles: Record<string, PlayerProfile> = {
   "Robert Sacre": { height: "7'0\"", college: "Gonzaga", birthDate: "1989-05-06", href: "https://www.basketball-reference.com/players/s/sacrero01.html" },
 };
 
+function playerHeadshotUrl(href?: string) {
+  const match = href?.match(/\/players\/[a-z]\/([a-z0-9]+)\.html$/i);
+  return match ? `https://www.basketball-reference.com/req/202106291/images/headshots/${match[1]}.jpg` : null;
+}
+
+function StarterAvatar({ name, position, href }: { name: string; position: string; href?: string }) {
+  const [failed, setFailed] = useState(false);
+  const src = playerHeadshotUrl(href);
+  if (!src || failed) return <b className="player-position">{position}</b>;
+  return (
+    <span className="player-avatar">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={name} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      <b className="player-position-tag">{position}</b>
+    </span>
+  );
+}
+
 function ageOnDate(birthDate: string, dateLabel: string) {
   const date = new Date(`${dateLabel} 12:00:00`);
   const [birthYear, birthMonth, birthDay] = birthDate.split("-").map(Number);
@@ -436,7 +454,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   return (
     <main id="main-content" className={`campaign-page${entering ? " campaign-entering" : ""}`} data-campaign={campaign.id}>
       <header className="campaign-command-bar campaign-command-simple">
-        <div className={`command-identity${showDecisionTitle || decisionCursor !== state.turnIndex ? " showing-decision" : ""}`}><div>{showDecisionTitle || decisionCursor !== state.turnIndex ? <><strong>{cursorCopy.headline}</strong><small>Decision {decisionCursor + 1} · {cursorTurn.phase}</small></> : <><strong>{campaign.role}</strong><small>{campaign.organization}</small></>}</div><b className="command-mobile-turn">Decision {decisionCursor + 1} of {campaign.turns.length}</b></div>
+        <div className={`command-identity${showDecisionTitle || view === "decision" || decisionCursor !== state.turnIndex ? " showing-decision" : ""}`}><div>{showDecisionTitle || view === "decision" || decisionCursor !== state.turnIndex ? <><strong>{cursorCopy.headline}</strong><small>Decision {decisionCursor + 1} · {cursorTurn.phase}</small></> : <><strong>{campaign.role}</strong><small>{campaign.organization}</small></>}</div><b className="command-mobile-turn">Decision {decisionCursor + 1} of {campaign.turns.length}</b></div>
         <div className="command-decision-nav">
           <button type="button" aria-label="Previous decision" title="Previous decision" disabled={decisionCursor === 0} onClick={() => browseDecision(-1)}><ChevronLeft size={19} /></button>
           <div className="command-progress" aria-label={`Decision ${decisionCursor + 1} of ${campaign.turns.length}`}><span>Decision {decisionCursor + 1} / {campaign.turns.length}</span><span className="progress-track"><span className="progress-fill" style={{ width: `${((decisionCursor + 1) / campaign.turns.length) * 100}%` }} /></span></div>
@@ -475,7 +493,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
                 const profile = playerProfiles[starter.name];
                 return <article key={position}>
                   <a href={profile?.href} target="_blank" rel="noreferrer" aria-label={`View ${starter.name} on Basketball Reference`}>
-                    <b className="player-position">{position}</b>
+                    <StarterAvatar name={starter.name} position={position} href={profile?.href} />
                     <span>
                       <strong>{starter.name}</strong>
                       <small className="starter-meta">
