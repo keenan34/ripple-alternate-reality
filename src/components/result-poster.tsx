@@ -19,47 +19,47 @@ export function ResultPoster({ story, session }: { story: StoryDefinition; sessi
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    context.fillStyle = "#100f0d";
+    context.fillStyle = "#0e0e0c";
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "#dc651f";
-    context.fillRect(0, 0, 22, canvas.height);
-    context.fillStyle = "rgba(241,234,220,0.13)";
+    context.fillStyle = "#de661f";
+    context.fillRect(0, 0, 12, canvas.height);
+    context.fillStyle = "#2a2824";
     context.fillRect(72, 95, 1056, 2);
     context.fillRect(72, 515, 1056, 2);
 
-    context.fillStyle = "#dc651f";
-    context.font = "700 26px Courier New";
-    context.fillText("RIPPLE / YOUR UNIVERSE", 72, 64);
+    context.fillStyle = "#de661f";
+    context.font = "700 22px Inter, system-ui, sans-serif";
+    context.fillText("RIPPLE", 72, 64);
 
-    context.fillStyle = "#f1eadc";
-    context.font = "900 68px Arial Narrow, Arial";
+    context.fillStyle = "#f0ebe0";
+    context.font = "800 62px Inter, system-ui, sans-serif";
     drawWrappedText(context, story.metadata.title, 72, 170, 720, 70, 3);
 
-    context.fillStyle = "#cfc4b1";
-    context.font = "24px Georgia";
+    context.fillStyle = "#9e9689";
+    context.font = "400 24px Inter, system-ui, sans-serif";
     context.fillText(`${session.decisions.length} decisions rewrote this timeline`, 76, 444);
 
-    context.fillStyle = "#3f8d86";
-    context.font = "900 66px Arial Narrow, Arial";
+    context.fillStyle = "#4b948b";
+    context.font = "800 62px Inter, system-ui, sans-serif";
     context.fillText(`${plausibility}%`, 888, 186);
-    context.fillStyle = "#cfc4b1";
-    context.font = "700 18px Courier New";
-    context.fillText("PLAUSIBLE", 890, 216);
+    context.fillStyle = "#9e9689";
+    context.font = "600 18px Inter, system-ui, sans-serif";
+    context.fillText("Plausible", 890, 216);
 
-    context.fillStyle = "#bc3b32";
-    context.font = "900 66px Arial Narrow, Arial";
+    context.fillStyle = "#c44a42";
+    context.font = "800 62px Inter, system-ui, sans-serif";
     context.fillText(`${divergence}%`, 888, 310);
-    context.fillStyle = "#cfc4b1";
-    context.font = "700 18px Courier New";
-    context.fillText("DIVERGENT", 890, 340);
+    context.fillStyle = "#9e9689";
+    context.font = "600 18px Inter, system-ui, sans-serif";
+    context.fillText("Divergent", 890, 340);
 
-    context.fillStyle = "#f1eadc";
-    context.font = "900 30px Arial Narrow, Arial";
-    context.fillText(resultTitle.toUpperCase(), 72, 570);
-    context.fillStyle = "#94897a";
-    context.font = "18px Courier New";
+    context.fillStyle = "#f0ebe0";
+    context.font = "700 28px Inter, system-ui, sans-serif";
+    context.fillText(resultTitle, 72, 570);
+    context.fillStyle = "#9e9689";
+    context.font = "500 18px Inter, system-ui, sans-serif";
     context.textAlign = "right";
-    context.fillText("ALL THE NEWS THAT NEVER WAS", 1128, 568);
+    context.fillText("Alternate history", 1128, 568);
     context.textAlign = "left";
   }, [divergence, plausibility, resultTitle, session.decisions.length, story.metadata.title]);
 
@@ -95,7 +95,7 @@ export function ResultPoster({ story, session }: { story: StoryDefinition; sessi
   return (
     <section className="poster-section" aria-labelledby="poster-title">
       <div className="poster-heading">
-        <div><p className="section-kicker">Share desk</p><h2 id="poster-title">Publish your final edition</h2></div>
+        <div><h2 id="poster-title">Publish your final edition</h2></div>
         <div className="poster-actions">
           <button className="button button-quiet" type="button" onClick={download}><Download size={18} aria-hidden="true" />Download poster</button>
           <button className="button button-primary" type="button" onClick={share}>{copied ? <Check size={18} aria-hidden="true" /> : <Share2 size={18} aria-hidden="true" />}{copied ? "Link copied" : "Share timeline"}</button>

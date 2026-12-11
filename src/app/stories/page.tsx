@@ -28,19 +28,17 @@ export default function StoriesPage() {
   return (
     <main id="main-content" className="campaign-index-page">
       <header className="campaign-index-head section-wrap">
-        <p className="section-kicker">Playable now</p>
-        <h1>{campaigns.length === 1 ? "One campaign." : `${campaigns.length} campaigns.`}<br />Every consequence.</h1>
-        <p>RIPPLE is focused on complete, replayable front-office simulations. Earlier story prototypes have been moved out of public rotation while they are rebuilt.</p>
+        <h1>{campaigns.length === 1 ? "One campaign" : `${campaigns.length} campaigns`}</h1>
+        <p>Complete, replayable front-office simulations. Earlier branching prototypes are archived while being rebuilt.</p>
       </header>
 
       {campaigns.map((campaign, index) => (
         <section className="current-campaign section-wrap" aria-labelledby={`campaign-title-${campaign.id}`} key={campaign.id}>
           <div className="current-campaign-image">
             <Image src={campaignArt[campaign.hero.artKey]} alt="Basketball operations room overlooking an arena" fill priority={index === 0} sizes="(max-width: 800px) 100vw, 55vw" />
-            <span>{campaign.hero.eyebrow}</span>
           </div>
           <article>
-            <p className="section-kicker">{campaign.turns[0].date}</p>
+            <p className="meta-date">{campaign.turns[0].date}</p>
             <h2 id={`campaign-title-${campaign.id}`}>{campaign.turns[0].headline}</h2>
             <p>{campaign.objective.description}</p>
             <dl>
@@ -57,9 +55,8 @@ export default function StoriesPage() {
       ))}
 
       <aside className="archive-notice section-wrap">
-        <Archive size={22} />
-        <div><strong>{archivedCount} prototype stories archived</strong><p>The earlier branching editions are preserved in the project, but removed from public discovery until they meet the campaign standard.</p></div>
-        <span>Not currently playable</span>
+        <Archive size={20} />
+        <div><strong>{archivedCount} prototype stories archived</strong><p>Earlier branching editions remain in the repository while being rebuilt to the campaign standard.</p></div>
       </aside>
     </main>
   );

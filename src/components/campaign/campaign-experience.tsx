@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   Activity,
   ArrowRight,
-  BriefcaseBusiness,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -14,10 +13,8 @@ import {
   LockKeyhole,
   Minus,
   Plus,
-  Radio,
   RotateCcw,
   ShieldAlert,
-  Sparkles,
   Target,
   TrendingDown,
   TrendingUp,
@@ -413,14 +410,25 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   return (
     <main id="main-content" className={`campaign-page${entering ? " campaign-entering" : ""}`} data-campaign={campaign.id}>
       <header className="campaign-command-bar campaign-command-simple">
-        <div className={`command-identity${showDecisionTitle || decisionCursor !== state.turnIndex ? " showing-decision" : ""}`}><span><BriefcaseBusiness size={16} /></span><div>{showDecisionTitle || decisionCursor !== state.turnIndex ? <><strong>{cursorCopy.headline}</strong><small>Decision {decisionCursor + 1} · {cursorTurn.phase}</small></> : <><strong>{campaign.role}</strong><small>{campaign.organization}</small></>}</div><b className="command-mobile-turn">Decision {decisionCursor + 1} of {campaign.turns.length}</b></div>
+        <div className={`command-identity${showDecisionTitle || decisionCursor !== state.turnIndex ? " showing-decision" : ""}`}><div>{showDecisionTitle || decisionCursor !== state.turnIndex ? <><strong>{cursorCopy.headline}</strong><small>Decision {decisionCursor + 1} · {cursorTurn.phase}</small></> : <><strong>{campaign.role}</strong><small>{campaign.organization}</small></>}</div><b className="command-mobile-turn">Decision {decisionCursor + 1} of {campaign.turns.length}</b></div>
         <div className="command-decision-nav">
           <button type="button" aria-label="Previous decision" title="Previous decision" disabled={decisionCursor === 0} onClick={() => browseDecision(-1)}><ChevronLeft size={19} /></button>
-          <div className="command-progress" aria-label={`Decision ${decisionCursor + 1} of ${campaign.turns.length}`}><span>Decision {decisionCursor + 1} / {campaign.turns.length}</span><i><b style={{ width: `${((decisionCursor + 1) / campaign.turns.length) * 100}%` }} /></i></div>
+          <div className="command-progress" aria-label={`Decision ${decisionCursor + 1} of ${campaign.turns.length}`}><span>Decision {decisionCursor + 1} / {campaign.turns.length}</span><span className="progress-track"><span className="progress-fill" style={{ width: `${((decisionCursor + 1) / campaign.turns.length) * 100}%` }} /></span></div>
           <button type="button" aria-label="Next decision" title="Next decision" disabled={decisionCursor === state.turnIndex} onClick={() => browseDecision(1)}><ChevronRight size={19} /></button>
         </div>
         {state.banners.length ? <div className="command-banners" aria-label={`${state.banners.length} championship${state.banners.length === 1 ? "" : "s"} won`}><Trophy size={15} /><b>{state.banners.length}</b><span>{state.banners.length === 1 ? "title" : "titles"}</span></div> : null}
-        <button type="button" onClick={restart}><RotateCcw size={16} /><span>Restart</span></button>
+        <button
+          type="button"
+          className="campaign-scorebug"
+          aria-label={`View objectives: ${completedObjectives} of ${campaign.objectives.length} on track`}
+          aria-expanded={showObjectives}
+          aria-controls="campaign-objectives"
+          onClick={() => setShowObjectives((open) => !open)}
+        >
+          <Target size={15} aria-hidden="true" />
+          <strong>{completedObjectives}/{campaign.objectives.length}</strong>
+        </button>
+        <button type="button" onClick={restart} aria-label="Restart campaign"><RotateCcw size={16} /><span>Restart</span></button>
       </header>
 
       {restored ? <div className="campaign-resume"><Check size={15} /> Operations room restored at {turn.date}.<button type="button" aria-label="Dismiss restore notice" onClick={() => setRestored(false)}><X size={15} /></button></div> : null}
@@ -429,10 +437,9 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
         <Image src={art[turn.artKey]} alt="" fill priority={state.turnIndex === 0} sizes="100vw" />
         <div className="campaign-hero-scrim" />
         <div className="campaign-hero-content">
-          <div className="campaign-date"><Radio size={14} /> Live operations · {turn.date}</div>
-          <p>{turn.phase}</p>
+          <div className="campaign-date">{turn.date} · {turn.phase}</div>
           <h1 ref={decisionTitleRef}>{turnCopy.headline}</h1>
-          <div className="campaign-deadline"><Clock3 size={16} /><span>Decision window</span><strong>{turn.deadline}</strong></div>
+          <div className="campaign-deadline"><Clock3 size={15} /><span>Decision window:</span><strong>{turn.deadline}</strong></div>
           <div className="campaign-roster" aria-label="Team roster">
             <p>Starting five <button type="button" className="depth-toggle" aria-expanded={showBench} onClick={() => setShowBench((open) => !open)}><Users size={13} /> {showBench ? "Hide depth chart" : "Full depth chart"}</button></p>
             <div className="starting-five">
@@ -476,7 +483,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
         <button type="button" className="mobile-depth-backdrop" aria-label="Close depth chart" tabIndex={showBench ? 0 : -1} onClick={() => setShowBench(false)} />
         <section className="mobile-depth-drawer" role="dialog" aria-modal={showBench} aria-label="Full depth chart">
           <header>
-            <div><span>Team personnel</span><h2>Full depth chart</h2></div>
+            <div><h2>Full depth chart</h2></div>
             <button type="button" aria-label="Close depth chart" tabIndex={showBench ? 0 : -1} onClick={() => setShowBench(false)}><X size={18} /></button>
           </header>
           <div className="mobile-depth-list">
@@ -499,18 +506,6 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
         </section>
       </div>
 
-      <button
-        type="button"
-        className="campaign-scorebug"
-        aria-label={`View objectives: ${completedObjectives} of ${campaign.objectives.length} on track`}
-        aria-expanded={showObjectives}
-        aria-controls="campaign-objectives"
-        onClick={() => setShowObjectives((open) => !open)}
-      >
-        <Target size={16} aria-hidden="true" />
-        <strong>{completedObjectives}/{campaign.objectives.length}</strong>
-      </button>
-
       <div className={`objective-drawer-layer${showObjectives ? " open" : ""}`} aria-hidden={!showObjectives}>
         <button type="button" className="objective-drawer-backdrop" aria-label="Close objectives" tabIndex={showObjectives ? 0 : -1} onClick={() => setShowObjectives(false)} />
         <section id="campaign-objectives" className="objective-drawer" role="dialog" aria-modal={showObjectives} aria-label="Campaign objectives">
@@ -532,7 +527,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
           </nav>
 
           {view === "brief" ? <section id="campaign-brief-step" className="focus-stage focus-brief" aria-labelledby="focus-brief-title">
-            <div className="focus-stage-heading"><p className="campaign-label">Step 1 · Understand the moment</p><h2 id="focus-brief-title">{turnCopy.brief}</h2></div>
+            <div className="focus-stage-heading"><h2 id="focus-brief-title">{turnCopy.brief}</h2></div>
             {state.briefingNews.length ? <div className="focus-news">{state.briefingNews.map((news) => {
               const isBanner = news.changes.some((change) => change.scope === "banner");
               return <article key={news.headline} className={isBanner ? "news-banner" : news.acquiredPlayer ? "news-player" : ""}>{isBanner ? <b className="news-trophy"><Trophy size={16} /></b> : news.acquiredPlayer ? <b className="news-player-position">{news.acquiredPlayer.position}</b> : null}<strong>{news.headline}</strong><p>{news.detail}</p></article>;
@@ -560,13 +555,13 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
           </section> : null}
 
           {view === "decision" ? <section id="campaign-decision-step" className="focus-stage focus-decision" aria-labelledby="strategy-heading">
-            <div className="focus-stage-heading"><p className="campaign-label">Step 2 · Your call</p><h2 id="strategy-heading">{requiresFreeAgentSelection ? "Build the 2012–13 roster." : "Choose one direction."}</h2><p>{requiresFreeAgentSelection ? "Make both calls to complete this decision." : "Forecasts show probability, not certainty."}</p></div>
+            <div className="focus-stage-heading"><h2 id="strategy-heading">{requiresFreeAgentSelection ? "Build the 2012–13 roster" : "Choose one direction"}</h2></div>
             {requiresFreeAgentSelection ? <section className="free-agent-decision" aria-labelledby="free-agent-market-title">
-              <div><p className="campaign-label">Part 1 of 2 · Required</p><h3 id="free-agent-market-title">Choose one free agent.</h3><p>Your signing joins the roster immediately and changes the cap available for the Howard decision.</p></div>
+              <div><p className="campaign-label">Part 1 of 2 · Required</p><h3 id="free-agent-market-title">Choose one free agent</h3><p>Your signing joins the roster immediately and changes the cap available for the Howard decision.</p></div>
               <FreeAgentWire state={state} onSign={signFreeAgentPlayer} />
             </section> : null}
             {!requiresFreeAgentSelection || freeAgentSelected ? <>
-              {requiresFreeAgentSelection ? <div id="lakers-decision-part-two" className="decision-part-heading"><p className="campaign-label">Part 2 of 2 · Required</p><h3>Set the franchise direction.</h3><p>Now decide whether to chase Dwight Howard or commit to the core around your new signing.</p></div> : null}
+              {requiresFreeAgentSelection ? <div id="lakers-decision-part-two" className="decision-part-heading"><p className="campaign-label">Part 2 of 2 · Required</p><h3>Set the franchise direction</h3><p>Now decide whether to chase Dwight Howard or commit to the core around your new signing.</p></div> : null}
               <details className="focus-decision-intel">
                 <summary><span><FileSearch size={16} /> Optional scouting reports</span><b>{state.resources.intel} {state.resources.intel === 1 ? "report" : "reports"} left <ChevronRight size={16} /></b></summary>
                 <div>
@@ -579,7 +574,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
                   </div>
                 </div>
               </details>
-              {freeAgentStrategies.length ? <section className="free-agent-board" aria-labelledby="free-agent-title"><div><p className="campaign-label">Consequential market · {turn.year}</p><h3 id="free-agent-title">Choose the player attached to your direction.</h3><p>This board only appears when the market can materially change the timeline.</p></div><div>{freeAgentStrategies.map((item) => <button type="button" className={selectedStrategyId === item.id ? "selected" : ""} onClick={() => selectStrategy(item.id)} key={item.id}><span>{item.freeAgent!.position}</span><strong>{item.freeAgent!.name}</strong><small>{item.freeAgent!.note}</small><ChevronRight size={17} /></button>)}</div></section> : null}
+              {freeAgentStrategies.length ? <section className="free-agent-board" aria-labelledby="free-agent-title"><div><h3 id="free-agent-title">Choose the player attached to your direction</h3><p>This board only appears when the market can materially change the timeline.</p></div><div>{freeAgentStrategies.map((item) => <button type="button" className={selectedStrategyId === item.id ? "selected" : ""} onClick={() => selectStrategy(item.id)} key={item.id}><span>{item.freeAgent!.position}</span><strong>{item.freeAgent!.name}</strong><small>{item.freeAgent!.note}</small><ChevronRight size={17} /></button>)}</div></section> : null}
               <div className="mobile-strategy-nav" aria-label="Strategy navigation">
                 <span>Option {visibleMobileStrategyIndex + 1} of {availableStrategies.length}</span>
                 <div><button type="button" aria-label="Previous strategy" disabled={visibleMobileStrategyIndex === 0} onClick={() => browseMobileStrategy(-1)}><ChevronLeft size={17} /></button><button type="button" aria-label="Next strategy" disabled={visibleMobileStrategyIndex === availableStrategies.length - 1} onClick={() => browseMobileStrategy(1)}><ChevronRight size={17} /></button></div>
@@ -590,9 +585,9 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
                 if (maximum <= 0 || availableStrategies.length <= 1) return;
                 setMobileStrategyIndex(Math.round((list.scrollLeft / maximum) * (availableStrategies.length - 1)));
               }}>
-                {availableStrategies.map((item, index) => {
+                {availableStrategies.map((item) => {
                   const chance = getStrategyChance(state, campaign, item, 0);
-                  return <button type="button" className={selectedStrategyId === item.id ? "selected" : ""} onClick={() => selectStrategy(item.id)} key={item.id}><span className="strategy-number">{String(index + 1).padStart(2, "0")}</span><span className="strategy-copy"><small>{item.approach}</small><strong>{item.title}</strong><p>{item.summary}</p>{item.acquisition ? <em className="strategy-scout"><Sparkles size={13} /> {item.acquisition.hint}</em> : null}</span><span className={`strategy-risk risk-${riskLabel(chance).toLowerCase()}`}><small>Forecast</small><strong>{chance}%</strong></span><ChevronRight size={20} /></button>;
+                  return <button type="button" className={selectedStrategyId === item.id ? "selected" : ""} onClick={() => selectStrategy(item.id)} key={item.id}><span className="strategy-copy"><small>{item.approach}</small><strong>{item.title}</strong><p>{item.summary}</p>{item.acquisition ? <em className="strategy-scout">{item.acquisition.hint}</em> : null}</span><span className={`strategy-risk risk-${riskLabel(chance).toLowerCase()}`}><small>Forecast</small><strong>{chance}%</strong></span><ChevronRight size={20} /></button>;
                 })}
               </div>
               {strategy ? <CommitPanel strategy={strategy} state={state} campaign={campaign} influence={influence} onInfluence={setInfluence} onCancel={() => setSelectedStrategyId(null)} onCommit={commit} /> : null}
@@ -679,7 +674,7 @@ function ObjectiveTracker({ campaign, state }: { campaign: CampaignDefinition; s
           <div>
             <strong>{item.label}{item.primary ? <b>Primary</b> : null}</strong>
             <small>{item.description}</small>
-            {percent !== null ? <span className="objective-meter"><i><b style={{ width: `${percent}%` }} /></i><em>{item.current} / {item.target}</em></span> : <span className="objective-status">{item.met ? "Secured" : "Not yet"}</span>}
+            {percent !== null ? <span className="objective-meter"><span className="progress-track"><span className="progress-fill" style={{ width: `${percent}%` }} /></span><em>{item.current} / {item.target}</em></span> : <span className="objective-status">{item.met ? "Secured" : "Not yet"}</span>}
           </div>
         </div>;
       })}
@@ -722,7 +717,7 @@ function CommitPanel({ strategy, state, campaign, influence, onInfluence, onCanc
   ].join(" ");
   const rawSum = breakdown.base + breakdown.investigation + breakdown.cohesion + breakdown.influence;
   const capNote = rawSum !== chance ? (rawSum > chance ? " (capped at 98%)" : " (floor of 5%)") : "";
-  return <section id="commit-panel" className="commit-panel"><div className="commit-heading"><div><p className="campaign-label">Commitment desk</p><h2>{strategy.title}</h2></div><button type="button" onClick={onCancel} aria-label="Close commitment desk"><X size={18} /></button></div>{strategy.acquisition ? <p className="commit-scout"><Sparkles size={15} /> Scouting whisper: {strategy.acquisition.hint} {strategy.acquisition.always ? "Commit" : "Succeed"}, and you&apos;ll find out who it is.</p> : null}<div className="commit-grid"><div className="forecast-dial"><span>Modeled success</span><strong>{chance}%</strong><i><b style={{ width: `${chance}%` }} /></i><small>{riskLabel(chance)} risk profile</small><p className="chance-breakdown" aria-label="How this forecast is calculated">{breakdownText} = {chance}%{capNote}</p></div><div className="influence-control"><span>Spend influence to raise the odds</span><div><button type="button" disabled={influence <= 0} onClick={() => onInfluence(influence - 1)} aria-label="Decrease influence"><Minus size={16} /></button><strong>{influence}</strong><button type="button" disabled={influence >= maxInfluence} onClick={() => onInfluence(influence + 1)} aria-label="Increase influence"><Plus size={16} /></button></div><small>Each point adds 12% to this forecast and is gone for the rest of the campaign. You have {influenceBudget} influence left{strategy.costs.influence ? ` (this strategy already costs ${strategy.costs.influence})` : ""}.</small></div><div className="commit-costs"><span>Immediate cost</span>{Object.keys(strategy.costs).length ? Object.entries(strategy.costs).map(([key, value]) => <strong key={key}>−{value} {resourceLabel(campaign, key)}</strong>) : <strong>No fixed cost</strong>}{influence ? <strong>−{influence} influence boost</strong> : null}</div></div>{!canCommit ? <p className="commit-warning" role="status"><ShieldAlert size={16} />{unavailableReason}</p> : null}<button className="button button-primary commit-action" type="button" disabled={!canCommit} onClick={onCommit}><LockKeyhole size={17} /> {canCommit ? "Commit strategy" : "Resources required"} <ArrowRight size={17} /></button></section>;
+  return <section id="commit-panel" className="commit-panel"><div className="commit-heading"><div><p className="campaign-label">Commitment desk</p><h2>{strategy.title}</h2></div><button type="button" onClick={onCancel} aria-label="Close commitment desk"><X size={18} /></button></div>{strategy.acquisition ? <p className="commit-scout">Scouting whisper: {strategy.acquisition.hint} {strategy.acquisition.always ? "Commit" : "Succeed"}, and you&apos;ll find out who it is.</p> : null}<div className="commit-grid"><div className="forecast-dial"><span>Modeled success</span><strong>{chance}%</strong><span className="progress-track"><span className="progress-fill" style={{ width: `${chance}%` }} /></span><small>{riskLabel(chance)} risk profile</small><p className="chance-breakdown" aria-label="How this forecast is calculated">{breakdownText} = {chance}%{capNote}</p></div><div className="influence-control"><span>Spend influence to raise the odds</span><div><button type="button" disabled={influence <= 0} onClick={() => onInfluence(influence - 1)} aria-label="Decrease influence"><Minus size={16} /></button><strong>{influence}</strong><button type="button" disabled={influence >= maxInfluence} onClick={() => onInfluence(influence + 1)} aria-label="Increase influence"><Plus size={16} /></button></div><small>Each point adds 12% to this forecast and is gone for the rest of the campaign. You have {influenceBudget} influence left{strategy.costs.influence ? ` (this strategy already costs ${strategy.costs.influence})` : ""}.</small></div><div className="commit-costs"><span>Immediate cost</span>{Object.keys(strategy.costs).length ? Object.entries(strategy.costs).map(([key, value]) => <strong key={key}>−{value} {resourceLabel(campaign, key)}</strong>) : <strong>No fixed cost</strong>}{influence ? <strong>−{influence} influence boost</strong> : null}</div></div>{!canCommit ? <p className="commit-warning" role="status"><ShieldAlert size={16} />{unavailableReason}</p> : null}<button className="button button-primary commit-action" type="button" disabled={!canCommit} onClick={onCommit}><LockKeyhole size={17} /> {canCommit ? "Commit strategy" : "Resources required"} <ArrowRight size={17} /></button></section>;
 }
 
 function FalloutView({ state, campaign, onContinue }: { state: CampaignState; campaign: CampaignDefinition; onContinue: () => void }) {
@@ -736,11 +731,11 @@ function FalloutView({ state, campaign, onContinue }: { state: CampaignState; ca
   const changedKeys = new Map(outcome.changes.filter((change) => typeof change.before === "number" && typeof change.after === "number").map((change) => [`${change.scope}:${change.key}`, (change.after as number) - (change.before as number)]));
   return <section id="campaign-active-desk" className="campaign-fallout" aria-live="polite">
     {bannerChange ? <div className="banner-celebration"><span className="banner-trophy"><Trophy size={26} /></span><p>Championship won</p><strong>{String(bannerChange.value)}</strong><small>The banner goes to the rafters. It counts toward your objectives and legacy score.</small></div> : null}
-    {acquiredPlayers.length ? <div id="new-arrival" className="player-reveal"><p><Sparkles size={15} /> {acquiredPlayers.length === 1 ? "Your new arrival" : "Your new arrivals"}</p><div className="player-reveal-list">{acquiredPlayers.map((player) => {
+    {acquiredPlayers.length ? <div id="new-arrival" className="player-reveal"><p>{acquiredPlayers.length === 1 ? "Your new arrival" : "Your new arrivals"}</p><div className="player-reveal-list">{acquiredPlayers.map((player) => {
       const profile = playerProfiles[player.name] ?? depthChartPlayerProfiles[player.name] ?? freeAgentProfiles[player.name];
       return <div className="player-reveal-card" key={player.name}><span className="reveal-player-position">{player.position}</span><div><small>{profile ? `${profile.height} · ${profile.college} · Age ${ageOnDate(profile.birthDate, campaign.turns[state.turnIndex].date)}` : "Joins the depth chart"}</small>{profile ? <a className="player-reveal-link" href={profile.href} target="_blank" rel="noreferrer" aria-label={`View ${player.name} on Basketball Reference`}>{player.name}</a> : <strong>{player.name}</strong>}<p>{player.blurb}</p></div></div>;
     })}</div></div> : null}
-    <div className="fallout-broadcast"><p><Radio size={14} /> Timeline update</p><span>{outcome.stamp}</span><h1>{outcome.headline}</h1><p>{outcome.detail}</p></div>
+    <div className="fallout-broadcast"><p>Timeline update</p><h1>{outcome.headline}</h1><p>{outcome.detail}</p></div>
     <button className="button button-primary fallout-advance-mobile" type="button" onClick={onContinue}>{advanceLabel}<ArrowRight size={17} /></button>
     <div className="fallout-lower">
       <div>
@@ -774,7 +769,7 @@ function DecisionReview({ campaign, state, decisionIndex }: { campaign: Campaign
 function NegotiationOverlay({ campaign, state, strategy, onResponse }: { campaign: CampaignDefinition; state: CampaignState; strategy: CampaignStrategy; onResponse: (value: "accept" | "decline") => void }) {
   const offer = strategy.counteroffer!;
   const advisor = campaign.relationships.find((item) => item.key === offer.advisorId);
-  return <div className="negotiation-overlay" role="dialog" aria-modal="true" aria-labelledby="counteroffer-title"><div className="negotiation-room"><div className="negotiation-visual"><Image src="/campaign/contract-table.png" alt="" fill sizes="45vw" /><div /><span>Private negotiation channel</span></div><article><p className="campaign-label">Counteroffer received</p><div className="negotiation-person"><span>{initials(advisor?.name ?? "Advisor")}</span><div><strong>{advisor?.name}</strong><small>{advisor?.role}</small></div></div><h1 id="counteroffer-title">{offer.title}</h1><p>{offer.detail}</p><div className="negotiation-state"><span>Current leverage</span><strong>{state.pendingResolution?.chance}%</strong><small>The first move landed. This term decides what the agreement costs.</small></div><div className="negotiation-actions"><button className="button button-primary" type="button" onClick={() => onResponse("accept")}><Check size={17} /> {offer.acceptLabel}</button><button className="button button-quiet" type="button" onClick={() => onResponse("decline")}><ShieldAlert size={17} /> {offer.declineLabel}</button></div></article></div></div>;
+  return <div className="negotiation-overlay" role="dialog" aria-modal="true" aria-labelledby="counteroffer-title"><div className="negotiation-room"><div className="negotiation-visual"><Image src="/campaign/contract-table.png" alt="" fill sizes="45vw" /><div /></div><article><div className="negotiation-person"><span>{initials(advisor?.name ?? "Advisor")}</span><div><strong>{advisor?.name}</strong><small>{advisor?.role}</small></div></div><h1 id="counteroffer-title">{offer.title}</h1><p>{offer.detail}</p><div className="negotiation-state"><span>Current leverage</span><strong>{state.pendingResolution?.chance}%</strong><small>The first move landed. This term decides what the agreement costs.</small></div><div className="negotiation-actions"><button className="button button-primary" type="button" onClick={() => onResponse("accept")}><Check size={17} /> {offer.acceptLabel}</button><button className="button button-quiet" type="button" onClick={() => onResponse("decline")}><ShieldAlert size={17} /> {offer.declineLabel}</button></div></article></div></div>;
 }
 
 function ObjectiveBoard({ campaign, state }: { campaign: CampaignDefinition; state: CampaignState }) {
@@ -1003,24 +998,24 @@ function CampaignEndingView({ campaign, state, onRestart }: { campaign: Campaign
     } finally { setCopyingPng(false); }
   }
   if (!recapDone) return <EndingRecap campaign={campaign} state={state} onFinish={() => setRecapDone(true)} />;
-  return <main id="main-content" className="campaign-ending"><section className="ending-image"><Image src="/campaign/war-room.png" alt="An empty basketball operations room overlooking the arena" fill priority sizes="100vw" /><div />{state.banners.length ? <div className="ending-rafters" aria-label={`${state.banners.length} championship banner${state.banners.length === 1 ? "" : "s"} raised`}>{state.banners.map((banner) => <div key={banner.id} className="rafter-banner"><strong>{banner.year}</strong><span>{bannerTitle(banner)}</span></div>)}</div> : null}<article><p>{ending.eyebrow}</p><h1>{ending.title}</h1></article><div className={completed.length === campaign.objectives.length ? "ending-strip ending-strip-complete" : "ending-strip"}><div className="ending-strip-row"><span>{completed.length} of {campaign.objectives.length} objectives secured</span><span>{state.banners.length ? `${state.banners.length} banner${state.banners.length === 1 ? "" : "s"} in the rafters` : "No banner raised in this timeline"}</span></div></div></section><section className="ending-report"><div className="ending-summary"><div className="legacy-score" aria-label={`Legacy score ${score.total}, grade ${score.grade}`}><div className="legacy-score-head"><div><p className="campaign-label">Legacy score</p><strong>{score.total.toLocaleString()}</strong></div><span className={`legacy-grade legacy-grade-${score.grade[0].toLowerCase()}`}>{score.grade}</span></div><p className="legacy-grade-scale">{score.percent}% of {score.max.toLocaleString()} possible · {CAMPAIGN_GRADE_BANDS.filter((band) => band.grade.length === 1).map((band) => `${band.grade} ${band.minimum}%+`).join(" · ")}</p><ul>{score.lines.map((line) => <li key={line.label}><span><strong>{line.label}</strong><small>{line.detail}</small></span><b>{line.points > 0 ? `+${line.points.toLocaleString()}` : "0"}</b></li>)}</ul></div><div className="ending-share-dock"><button className="button result-copy-png ending-copy-action" type="button" disabled={copyingPng} onClick={copyPng}><Copy size={16} /> {copyingPng ? "Copying PNG…" : pngCopied ? "PNG copied" : pngSaved ? "Saved to your device" : pngCopyFailed ? "Try again" : "Copy result as PNG"}</button></div><div className="ending-alternate-history"><p className="campaign-label">Your alternate history</p><div className="ending-alternate-copy">{alternateHistory.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></div>{state.acquiredPlayers.length ? <div className="ending-signings"><p className="campaign-label"><Sparkles size={14} /> New acquisitions</p><ul>{state.acquiredPlayers.map((player) => { const profile = playerProfiles[player.name] ?? depthChartPlayerProfiles[player.name] ?? freeAgentProfiles[player.name]; return <li key={player.name}><span className="ending-signing-pos">{player.position}</span>{profile ? <a href={profile.href} target="_blank" rel="noreferrer" aria-label={`View ${player.name} on Basketball Reference`}>{player.name}</a> : <strong>{player.name}</strong>}<small>#{player.number}</small></li>; })}</ul></div> : null}<div className="ending-decisions">{state.decisions.map((decision, index) => <div key={decision.turnId}><span>{index + 1}</span><div><small>{decision.year}</small><strong>{decision.strategyTitle}</strong><p>{decision.headline}</p></div></div>)}</div></div><aside><div className="history-comparison"><p className="campaign-label">The history you replaced</p><h2>Our universe</h2><p>{campaign.realHistory}</p></div><ObjectiveBoard campaign={campaign} state={state} /><button className="button button-quiet" type="button" onClick={onRestart}><RotateCcw size={17} /> Run the room again</button></aside></section></main>;
+  return <main id="main-content" className="campaign-ending"><section className="ending-image"><Image src="/campaign/war-room.png" alt="An empty basketball operations room overlooking the arena" fill priority sizes="100vw" /><div />{state.banners.length ? <div className="ending-rafters" aria-label={`${state.banners.length} championship banner${state.banners.length === 1 ? "" : "s"} raised`}>{state.banners.map((banner) => <div key={banner.id} className="rafter-banner"><strong>{banner.year}</strong><span>{bannerTitle(banner)}</span></div>)}</div> : null}<article><p>{ending.eyebrow}</p><h1>{ending.title}</h1></article><div className={completed.length === campaign.objectives.length ? "ending-strip ending-strip-complete" : "ending-strip"}><div className="ending-strip-row"><span>{completed.length} of {campaign.objectives.length} objectives secured</span><span>{state.banners.length ? `${state.banners.length} banner${state.banners.length === 1 ? "" : "s"} in the rafters` : "No banner raised in this timeline"}</span></div></div></section><section className="ending-report"><div className="ending-summary"><div className="legacy-score" aria-label={`Legacy score ${score.total}, grade ${score.grade}`}><div className="legacy-score-head"><div><p className="campaign-label">Legacy score</p><strong>{score.total.toLocaleString()}</strong></div><span className={`legacy-grade legacy-grade-${score.grade[0].toLowerCase()}`}>{score.grade}</span></div><p className="legacy-grade-scale">{score.percent}% of {score.max.toLocaleString()} possible · {CAMPAIGN_GRADE_BANDS.filter((band) => band.grade.length === 1).map((band) => `${band.grade} ${band.minimum}%+`).join(" · ")}</p><ul>{score.lines.map((line) => <li key={line.label}><span><strong>{line.label}</strong><small>{line.detail}</small></span><b>{line.points > 0 ? `+${line.points.toLocaleString()}` : "0"}</b></li>)}</ul></div><div className="ending-share-dock"><button className="button result-copy-png ending-copy-action" type="button" disabled={copyingPng} onClick={copyPng}><Copy size={16} /> {copyingPng ? "Copying PNG…" : pngCopied ? "PNG copied" : pngSaved ? "Saved to your device" : pngCopyFailed ? "Try again" : "Copy result as PNG"}</button></div><div className="ending-alternate-history"><p className="campaign-label">Your alternate history</p><div className="ending-alternate-copy">{alternateHistory.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></div>{state.acquiredPlayers.length ? <div className="ending-signings"><p className="campaign-label">New acquisitions</p><ul>{state.acquiredPlayers.map((player) => { const profile = playerProfiles[player.name] ?? depthChartPlayerProfiles[player.name] ?? freeAgentProfiles[player.name]; return <li key={player.name}><span className="ending-signing-pos">{player.position}</span>{profile ? <a href={profile.href} target="_blank" rel="noreferrer" aria-label={`View ${player.name} on Basketball Reference`}>{player.name}</a> : <strong>{player.name}</strong>}<small>#{player.number}</small></li>; })}</ul></div> : null}<div className="ending-decisions">{state.decisions.map((decision, index) => <div key={decision.turnId}><span>{index + 1}</span><div><small>{decision.year}</small><strong>{decision.strategyTitle}</strong><p>{decision.headline}</p></div></div>)}</div></div><aside><div className="history-comparison"><p className="campaign-label">The history you replaced</p><h2>Our universe</h2><p>{campaign.realHistory}</p></div><ObjectiveBoard campaign={campaign} state={state} /><button className="button button-quiet" type="button" onClick={onRestart}><RotateCcw size={17} /> Run the room again</button></aside></section></main>;
 }
 
-const POSTER_INK = "#0d0d0c";
-const POSTER_PANEL = "#131613";
-const POSTER_PAPER_100 = "#f2ecdf";
-const POSTER_PAPER_200 = "#ded5c5";
-const POSTER_PAPER_400 = "#afa493";
+const POSTER_INK = "#0e0e0c";
+const POSTER_PANEL = "#171614";
+const POSTER_PAPER_100 = "#f0ebe0";
+const POSTER_PAPER_200 = "#d8d1c4";
+const POSTER_PAPER_400 = "#9e9689";
 const POSTER_ORANGE = "#de661f";
-const POSTER_RULE = "rgba(242,236,223,0.18)";
-const POSTER_RULE_STRONG = "rgba(242,236,223,0.34)";
+const POSTER_RULE = "#2a2824";
+const POSTER_RULE_STRONG = "#3d3a34";
 const POSTER_FONT = 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const POSTER_GRADE_STYLES: Record<string, { color: string; background: string; ring: string }> = {
-  S: { color: "#e9c05f", background: "rgba(216,173,72,0.16)", ring: "rgba(216,173,72,0.55)" },
-  A: { color: "#6fc2ba", background: "rgba(66,143,136,0.16)", ring: "rgba(66,143,136,0.5)" },
-  B: { color: "#f1823e", background: "rgba(241,130,62,0.14)", ring: "rgba(241,130,62,0.45)" },
-  C: { color: "#c9cec9", background: "rgba(255,255,255,0.08)", ring: "rgba(255,255,255,0.22)" },
-  D: { color: "#d98b84", background: "rgba(189,62,53,0.14)", ring: "rgba(189,62,53,0.45)" },
+  S: { color: "#d4a644", background: "#1f1c14", ring: "#d4a644" },
+  A: { color: "#4b948b", background: "#141d1c", ring: "#4b948b" },
+  B: { color: "#de661f", background: "#1f1712", ring: "#de661f" },
+  C: { color: "#9e9689", background: "#171614", ring: "#2a2824" },
+  D: { color: "#c44a42", background: "#1f1414", ring: "#c44a42" },
 };
 
 // Fallback for browsers that refuse image writes to the clipboard: save the
@@ -1060,8 +1055,8 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
   };
 
   // Measure pass: wrapping determines the poster height before anything is drawn.
-  setFont(900, 94, "-3px");
-  const titleLines = wrapCanvasLines(context, ending.title.toUpperCase(), 930, 3);
+  setFont(800, 84, "-0.5px");
+  const titleLines = wrapCanvasLines(context, ending.title, 930, 3);
   setFont(400, 29);
   const summaryLines = wrapCanvasLines(context, ending.summary, 900, 4);
 
@@ -1091,29 +1086,19 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
   context.fillStyle = POSTER_ORANGE;
   context.fillRect(0, 0, width, 12);
 
-  context.beginPath();
-  context.arc(margin + 38, 124, 38, 0, Math.PI * 2);
-  context.fill();
-  context.fillStyle = POSTER_INK;
-  setFont(900, 46);
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillText("R", margin + 38, 128);
-  context.textAlign = "left";
-  context.textBaseline = "alphabetic";
   context.fillStyle = POSTER_PAPER_100;
-  setFont(900, 56, "-2px");
-  context.fillText("RIPPLE", margin + 100, 122);
+  setFont(800, 48);
+  context.fillText("RIPPLE", margin, 128);
   context.fillStyle = POSTER_PAPER_400;
-  setFont(700, 17, "5px");
-  context.fillText("ALTERNATE HISTORY, UNDER PRESSURE", margin + 102, 160);
+  setFont(500, 20);
+  context.fillText("Alternate history campaigns", margin, 164);
   context.textAlign = "right";
   context.fillStyle = POSTER_PAPER_200;
-  setFont(800, 21, "2px");
-  context.fillText(campaign.organization.toUpperCase(), width - margin, 112);
+  setFont(700, 22);
+  context.fillText(campaign.organization, width - margin, 122);
   context.fillStyle = POSTER_ORANGE;
-  setFont(700, 16, "5px");
-  context.fillText("CAMPAIGN RESULT", width - margin, 150);
+  setFont(600, 18);
+  context.fillText("Campaign result", width - margin, 156);
   context.textAlign = "left";
   context.strokeStyle = POSTER_RULE;
   context.lineWidth = 1.5;
@@ -1123,11 +1108,11 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
   context.stroke();
 
   context.fillStyle = POSTER_ORANGE;
-  setFont(700, 22, "6px");
-  context.fillText(ending.eyebrow.toUpperCase(), margin, eyebrowBase);
+  setFont(600, 22);
+  context.fillText(ending.eyebrow, margin, eyebrowBase);
   context.fillStyle = POSTER_PAPER_100;
-  setFont(900, 94, "-3px");
-  titleLines.forEach((line, index) => context.fillText(line, margin, titleBase + index * 98));
+  setFont(800, 84, "-0.5px");
+  titleLines.forEach((line, index) => context.fillText(line, margin, titleBase + index * 96));
   context.fillStyle = POSTER_PAPER_200;
   setFont(400, 29);
   summaryLines.forEach((line, index) => context.fillText(line, margin, summaryBase + index * 46));
@@ -1135,42 +1120,42 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
   const cardX = 1080;
   const cardW = width - margin - cardX;
   context.beginPath();
-  context.roundRect(cardX, cardTop, cardW, 300, 26);
+  context.roundRect(cardX, cardTop, cardW, 300, 6);
   context.fillStyle = POSTER_PANEL;
   context.fill();
-  context.strokeStyle = "rgba(255,255,255,0.10)";
+  context.strokeStyle = POSTER_RULE;
   context.lineWidth = 2;
   context.stroke();
   context.fillStyle = POSTER_ORANGE;
-  setFont(700, 17, "4px");
-  context.fillText("LEGACY SCORE", cardX + 44, cardTop + 70);
+  setFont(600, 18);
+  context.fillText("Legacy score", cardX + 44, cardTop + 70);
   context.fillStyle = POSTER_PAPER_100;
-  setFont(900, 72, "-2px");
+  setFont(800, 70);
   context.fillText(score.total.toLocaleString("en-US"), cardX + 44, cardTop + 162);
   const gradeStyle = POSTER_GRADE_STYLES[score.grade[0]] ?? POSTER_GRADE_STYLES.C;
   const badgeX = cardX + cardW - 144;
   context.beginPath();
-  context.roundRect(badgeX, cardTop + 62, 100, 100, 30);
+  context.roundRect(badgeX, cardTop + 62, 100, 100, 6);
   context.fillStyle = gradeStyle.background;
   context.fill();
   context.strokeStyle = gradeStyle.ring;
   context.lineWidth = 2;
   context.stroke();
   context.fillStyle = gradeStyle.color;
-  setFont(850, 44);
+  setFont(800, 44);
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillText(score.grade, badgeX + 50, cardTop + 116);
   context.textAlign = "left";
   context.textBaseline = "alphabetic";
-  context.strokeStyle = "rgba(255,255,255,0.09)";
+  context.strokeStyle = POSTER_RULE;
   context.lineWidth = 1.5;
   context.beginPath();
   context.moveTo(cardX + 44, cardTop + 202);
   context.lineTo(cardX + cardW - 44, cardTop + 202);
   context.stroke();
-  context.fillStyle = "#8d938e";
-  setFont(650, 15, "0.5px");
+  context.fillStyle = POSTER_PAPER_400;
+  setFont(500, 16);
   const scaleLines: string[] = [];
   const scaleSegments = [
     `${score.percent}% of ${score.max.toLocaleString("en-US")}`,
@@ -1186,48 +1171,45 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
   if (signings.length) {
     context.textAlign = "left";
     context.fillStyle = POSTER_ORANGE;
-    setFont(700, 16, "4px");
-    context.fillText("NEW ACQUISITIONS", cardX, signingsHeaderY);
+    setFont(600, 18);
+    context.fillText("New acquisitions", cardX, signingsHeaderY);
     signings.forEach((player, index) => {
       const nameY = signingsHeaderY + 44 + index * signingsRow;
       context.fillStyle = POSTER_PAPER_100;
-      setFont(800, 30, "-0.5px");
+      setFont(700, 28);
       context.fillText(ellipsizeCanvasText(context, player.name, cardW), cardX, nameY);
       context.fillStyle = POSTER_PAPER_400;
-      setFont(700, 15, "1px");
-      context.fillText(ellipsizeCanvasText(context, `${player.position.toUpperCase()} · #${player.number} · ${(player.status ?? "ROSTER ADDITION").toUpperCase()}`, cardW), cardX, nameY + 30);
+      setFont(500, 16);
+      context.fillText(ellipsizeCanvasText(context, `${player.position} · #${player.number} · ${player.status ?? "Roster addition"}`, cardW), cardX, nameY + 30);
     });
   }
 
   const bannerLabels = state.banners.length ? state.banners.map((banner) => banner.label) : ["No banner raised in this timeline"];
   let pillX = margin;
   for (const label of bannerLabels) {
-    setFont(750, 23, "1px");
-    const pillW = context.measureText(label).width + 64;
+    setFont(600, 22);
+    const pillW = context.measureText(label).width + 48;
     context.beginPath();
-    context.roundRect(pillX, bannerTop, pillW, 60, 30);
-    context.fillStyle = state.banners.length ? "rgba(216,173,72,0.12)" : "rgba(255,255,255,0.05)";
+    context.roundRect(pillX, bannerTop, pillW, 56, 6);
+    context.fillStyle = state.banners.length ? "#1f1c14" : POSTER_PANEL;
     context.fill();
-    context.strokeStyle = state.banners.length ? "rgba(216,173,72,0.5)" : "rgba(255,255,255,0.14)";
-    context.lineWidth = 2;
+    context.strokeStyle = state.banners.length ? "#d4a644" : POSTER_RULE;
+    context.lineWidth = 1.5;
     context.stroke();
-    context.fillStyle = state.banners.length ? "#e9c05f" : "#9ba19c";
-    context.fillText(label, pillX + 32, bannerTop + 39);
-    pillX += pillW + 20;
+    context.fillStyle = state.banners.length ? "#d4a644" : POSTER_PAPER_400;
+    context.fillText(label, pillX + 24, bannerTop + 36);
+    pillX += pillW + 16;
   }
 
   const landed = state.decisions.filter((decision) => decision.success).length;
   const setbacks = state.decisions.length - landed;
-  context.fillStyle = POSTER_ORANGE;
-  setFont(700, 19, "5px");
-  context.fillText("DECISION LOG", margin, sectionKickerBase);
   context.fillStyle = POSTER_PAPER_100;
-  setFont(900, 42, "-1px");
-  context.fillText("THE CALLS THAT BUILT THIS TIMELINE", margin, sectionHeadBase);
+  setFont(800, 38);
+  context.fillText("Decision log", margin, sectionHeadBase);
   context.textAlign = "right";
   context.fillStyle = POSTER_PAPER_400;
-  setFont(700, 18, "3px");
-  context.fillText(`${landed} LANDED · ${setbacks} ${setbacks === 1 ? "SETBACK" : "SETBACKS"}`, width - margin, sectionHeadBase);
+  setFont(600, 18);
+  context.fillText(`${landed} landed · ${setbacks} ${setbacks === 1 ? "setback" : "setbacks"}`, width - margin, sectionHeadBase);
   context.textAlign = "left";
   context.strokeStyle = POSTER_RULE_STRONG;
   context.lineWidth = 2;
@@ -1238,38 +1220,36 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
 
   state.decisions.forEach((decision, index) => {
     const rowTop = rowsTop + index * rowHeight;
-    context.strokeStyle = POSTER_ORANGE;
-    context.lineWidth = 2;
-    context.strokeRect(margin + 1, rowTop + 44, 58, 58);
+    context.strokeStyle = POSTER_RULE_STRONG;
+    context.lineWidth = 1.5;
+    context.beginPath();
+    context.roundRect(margin + 1, rowTop + 44, 56, 56, 6);
+    context.stroke();
     context.fillStyle = POSTER_ORANGE;
-    setFont(800, 26);
+    setFont(700, 24);
     context.textAlign = "center";
     context.textBaseline = "middle";
-    context.fillText(String(index + 1), margin + 30, rowTop + 75);
+    context.fillText(String(index + 1), margin + 29, rowTop + 74);
     context.textAlign = "left";
     context.textBaseline = "alphabetic";
 
-    const textX = margin + 104;
+    const textX = margin + 100;
     context.fillStyle = POSTER_PAPER_400;
-    setFont(700, 17, "3px");
+    setFont(600, 18);
     context.fillText(String(decision.year), textX, rowTop + 42);
     const yearWidth = context.measureText(String(decision.year)).width;
-    const chipLabel = decision.success ? "CALL LANDED" : "SETBACK";
-    setFont(700, 15, "2px");
-    const chipX = textX + yearWidth + 26;
-    context.beginPath();
-    context.roundRect(chipX, rowTop + 20, context.measureText(chipLabel).width + 32, 32, 4);
-    context.fillStyle = decision.success ? "rgba(72,143,136,0.14)" : "rgba(189,62,53,0.16)";
-    context.fill();
-    context.fillStyle = decision.success ? "#78c4bd" : "#d98b84";
-    context.fillText(chipLabel, chipX + 16, rowTop + 42);
+    const chipLabel = decision.success ? "Call landed" : "Setback";
+    setFont(600, 16);
+    const chipX = textX + yearWidth + 20;
+    context.fillStyle = decision.success ? "#4b948b" : "#c44a42";
+    context.fillText(chipLabel, chipX, rowTop + 42);
 
     context.fillStyle = POSTER_PAPER_100;
-    setFont(900, 39, "-0.5px");
-    context.fillText(ellipsizeCanvasText(context, decision.strategyTitle.toUpperCase(), width - margin - textX), textX, rowTop + 96);
+    setFont(700, 34);
+    context.fillText(ellipsizeCanvasText(context, decision.strategyTitle, width - margin - textX), textX, rowTop + 92);
     context.fillStyle = POSTER_PAPER_400;
-    setFont(400, 27);
-    context.fillText(ellipsizeCanvasText(context, decision.headline, width - margin - textX), textX, rowTop + 130);
+    setFont(400, 25);
+    context.fillText(ellipsizeCanvasText(context, decision.headline, width - margin - textX), textX, rowTop + 128);
 
     context.strokeStyle = POSTER_RULE;
     context.lineWidth = 1.5;
@@ -1279,17 +1259,17 @@ async function buildCampaignResultPng(campaign: CampaignDefinition, state: Campa
     context.stroke();
   });
 
-  context.strokeStyle = POSTER_ORANGE;
-  context.lineWidth = 3;
+  context.strokeStyle = POSTER_RULE_STRONG;
+  context.lineWidth = 2;
   context.beginPath();
   context.moveTo(margin, footerRuleY);
   context.lineTo(width - margin, footerRuleY);
   context.stroke();
   context.fillStyle = POSTER_PAPER_400;
-  setFont(700, 17, "3px");
-  context.fillText(`${campaign.title.toUpperCase()} · ONE DECISION CHANGES EVERYTHING AFTER IT`, margin, footerBase);
+  setFont(500, 18);
+  context.fillText(campaign.title, margin, footerBase);
   context.textAlign = "right";
-  context.fillText("RIPPLE / EST. 2026", width - margin, footerBase);
+  context.fillText("RIPPLE", width - margin, footerBase);
   context.textAlign = "left";
 
   return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));

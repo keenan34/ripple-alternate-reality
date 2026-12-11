@@ -51,7 +51,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
           <div aria-hidden="true" />
           <article className="section-wrap">
             <Link className="clean-story-back" href="/"><ArrowLeft size={16} /> Home</Link>
-            <p className="clean-eyebrow">{campaign.hero.eyebrow}</p>
             <h1>{campaign.hero.title.split("\n").map((line, index) => index === 0 ? line : <span key={line}><br />{line}</span>)}</h1>
             <p>{campaign.hero.tagline}</p>
             <StartStoryButton storySlug={campaign.storySlug} label="Start the campaign" />
@@ -78,7 +77,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <div className="story-detail-overlay" aria-hidden="true" />
         <div className="story-detail-copy">
           <Link className="back-link" href="/stories"><ArrowLeft size={17} aria-hidden="true" />Archive</Link>
-          <p className="wire-label">{story.metadata.eyebrow}</p>
           <h1>{story.metadata.title}</h1>
           <p className="story-deck">{story.metadata.summary}</p>
           <StartStoryButton storySlug={story.slug} />
@@ -87,7 +85,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
       <section className="story-brief section-wrap">
         <div className="story-brief-main">
-          <p className="section-kicker">Reality file</p>
           <h2>Before the timeline splits</h2>
           <p className="baseline-copy">{story.metadata.historicalBaseline}</p>
           <div className="byline"><PenTool size={17} aria-hidden="true" />Written by {story.author.displayName}</div>
@@ -100,16 +97,12 @@ export default async function StoryPage({ params }: StoryPageProps) {
             <div><Newspaper aria-hidden="true" /><dt>Possible calls</dt><dd>{stats.choiceCount}</dd></div>
             <div><Trophy aria-hidden="true" /><dt>Final outcomes</dt><dd>{stats.endingCount}</dd></div>
           </dl>
-          <div className="tag-list" aria-label="Story tags">
-            {story.metadata.tags.map((tag) => <span key={tag}>{tag}</span>)}
-          </div>
         </aside>
       </section>
 
       <section className="story-cta-band">
         <div>
-          <p className="section-kicker">The wire is waiting</p>
-          <h2>Your first call changes everything after it.</h2>
+          <h2>Your first call changes everything after it</h2>
         </div>
         <StartStoryButton storySlug={story.slug} label="Start this edition" />
       </section>

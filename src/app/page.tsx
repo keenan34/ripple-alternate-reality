@@ -13,8 +13,7 @@ export default function HomePage() {
       <section id="how-it-works" className="fork-how" aria-labelledby="how-title">
         <div className="section-wrap">
           <header className="fork-how-head">
-            <p className="fork-wire">How a campaign works</p>
-            <h2 id="how-title">You get six decisions. History gets the rest.</h2>
+            <h2 id="how-title">Six decisions, then history takes over</h2>
           </header>
           <CampaignIntro />
         </div>
@@ -22,8 +21,7 @@ export default function HomePage() {
 
       <section className="fork-cta" aria-labelledby="cta-title">
         <div className="section-wrap">
-          <p className="fork-wire">Your move</p>
-          <h2 id="cta-title">The record is written. Yours isn&rsquo;t.</h2>
+          <h2 id="cta-title">The record is written. Yours isn&rsquo;t</h2>
           <div className="fork-cta-actions">
             <StartStoryButton storySlug="the-decision" label="Start the campaign" />
             <Link href="/campaigns">

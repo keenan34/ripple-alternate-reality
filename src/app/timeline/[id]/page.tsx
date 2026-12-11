@@ -43,7 +43,6 @@ export default async function TimelinePage({ params, searchParams }: TimelinePag
         <StoryArtwork storyId={story.id} className="result-hero-art" />
         <div className="result-hero-scrim" aria-hidden="true" />
         <div className="result-masthead">
-          <p className="wire-label">Final edition / Universe {id.slice(0, 8).toUpperCase()}</p>
           <h1>Your universe</h1>
           <p>{story.metadata.title}</p>
         </div>
@@ -56,13 +55,13 @@ export default async function TimelinePage({ params, searchParams }: TimelinePag
 
       <section className="final-edition section-wrap" aria-labelledby="final-edition-title">
         <div className="section-heading-row">
-          <div><p className="section-kicker">The record</p><h2 id="final-edition-title">How history changed</h2></div>
+          <div><h2 id="final-edition-title">How history changed</h2></div>
           <Link className="text-link" href={`/story/${story.slug}`}><ArrowLeft size={17} aria-hidden="true" />Read the original premise</Link>
         </div>
         <ol className="clipping-list">
           {session.decisions.map((decision, index) => (
             <li key={decision.choiceId} style={{ "--clip-index": index } as React.CSSProperties}>
-              <div><span>{decision.year} / Your universe</span><span className={decision.tier}>{decision.tier}</span></div>
+              <div><span>{decision.year}</span><span className={decision.tier}>{decision.tier}</span></div>
               <h3>{decision.headline}</h3>
               <p>{decision.verdict}</p>
             </li>
@@ -70,7 +69,6 @@ export default async function TimelinePage({ params, searchParams }: TimelinePag
         </ol>
         {session.ending ? (
           <article className="ending-editorial">
-            <p className="section-kicker">Historian&apos;s final note</p>
             <h2>{session.ending.title}</h2>
             <p>{session.ending.epilogue}</p>
           </article>
@@ -80,7 +78,7 @@ export default async function TimelinePage({ params, searchParams }: TimelinePag
       <div className="section-wrap"><ResultPoster story={story} session={session} /></div>
 
       <section className="result-actions-band">
-        <div><p className="section-kicker">Another edition</p><h2>History is still taking calls.</h2></div>
+        <div><h2>History is still taking calls</h2></div>
         <div>
           <StartStoryButton storySlug={story.slug} label="Replay this story" />
           <Link className="button button-quiet" href="/stories"><RotateCcw size={18} aria-hidden="true" />Choose another timeline</Link>

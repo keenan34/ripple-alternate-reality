@@ -135,12 +135,12 @@ test("offers the Lakers free-agent pool only inside the August 2012 decision", a
   await chooseStrategy(page, /Strangle the tempo/);
   await advance(page);
 
-  await expect(page.getByText("Live operations · August 10, 2012")).toBeVisible();
+  await expect(page.getByText(/August 10, 2012/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Market", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Decide", exact: true }).click();
 
   const market = page.locator(".free-agent-decision");
-  await expect(market.getByRole("heading", { name: "Choose one free agent." })).toBeVisible();
+  await expect(market.getByRole("heading", { name: "Choose one free agent" })).toBeVisible();
   await expect(market).toContainText("Part 1 of 2 · Required");
   await expect(market.locator(".free-agent-list > li")).toHaveCount(10);
   await expect(page.getByRole("button", { name: /Commit to Bynum/ })).toHaveCount(0);

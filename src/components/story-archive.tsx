@@ -61,16 +61,14 @@ export function StoryArchive({ stories }: { stories: StoryDefinition[] }) {
       </div>
 
       <div className="archive-count" aria-live="polite">
-        <span>{filteredStories.length} editions found</span>
-        <span>Sorted by editorial date</span>
+        <span>{filteredStories.length} editions</span>
       </div>
 
       {filteredStories.length ? (
         <StoryList stories={filteredStories} />
       ) : (
         <div className="empty-state">
-          <NewspaperEmpty />
-          <h2>No edition matches that search.</h2>
+          <h2>No edition matches that search</h2>
           <p>Try another player, team, or era.</p>
           <button className="button button-quiet" type="button" onClick={() => { setQuery(""); setEra("all"); }}>
             Reset archive
@@ -78,15 +76,5 @@ export function StoryArchive({ stories }: { stories: StoryDefinition[] }) {
         </div>
       )}
     </div>
-  );
-}
-
-function NewspaperEmpty() {
-  return (
-    <span className="empty-paper" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
   );
 }

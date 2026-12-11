@@ -54,9 +54,8 @@ export default function CampaignsPage() {
       <LedgerReveal />
       <section className="fork-ledger section-wrap" aria-labelledby="ledger-title">
         <header className="fork-ledger-head">
-          <p className="fork-wire">The open files</p>
-          <h1 id="ledger-title">Four more days the league turned.</h1>
-          <p>Cleveland holds the front page. These files are still open &mdash; pick a divergence point and run it.</p>
+          <h1 id="ledger-title">Four more days the league turned</h1>
+          <p>Cleveland holds the front page. Pick another divergence point to run it.</p>
         </header>
         <ol className="fork-ledger-list">
           {entries.map((entry) => {
@@ -69,12 +68,12 @@ export default function CampaignsPage() {
                     {entry.date} <span>{entry.city}</span>
                   </p>
                   <p className="fork-recorded-line">
-                    <span className="fork-tag">Recorded</span>
+                    <span className="fork-label">Recorded</span>
                     {entry.recorded}
                   </p>
                   <div className="fork-playable fork-moment-playable">
                     <ForkBranch />
-                    <span className="fork-tag fork-tag-alt">Playable</span>
+                    <span className="fork-label fork-label-alt">Playable</span>
                     <h2>{campaign.title}</h2>
                     <p>{entry.alternate}</p>
                     <div className="fork-moment-actions">

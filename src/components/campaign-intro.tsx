@@ -1,25 +1,22 @@
-import { ArrowRight, BriefcaseBusiness, Eye, GitBranch } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const steps = [
   {
     label: "Your role",
-    icon: BriefcaseBusiness,
-    title: "Run basketball operations.",
+    title: "Run basketball operations",
     copy: "Enter a pivotal NBA timeline and build a championship plan without breaking the roster, the relationships, or the future.",
     note: "Your campaign autosaves after every decision.",
   },
   {
     label: "Each turn",
-    icon: Eye,
-    title: "Brief. Investigate. Decide.",
-    copy: "Read the situation, spend intel only if you need it, then choose one strategy. Your objectives and their target numbers are visible at every step, so you always know what you're playing for.",
-    note: "Influence can improve a risky forecast—but it runs out.",
+    title: "Brief, investigate, decide",
+    copy: "Read the situation, spend intel only if you need it, then choose one strategy. Your objectives and target numbers stay visible at every step.",
+    note: "Influence improves a risky forecast, but it runs out.",
   },
   {
     label: "The outcome",
-    icon: GitBranch,
-    title: "Every choice carries forward.",
-    copy: "Trust, team strength, and cap flexibility change with your decisions. Win it all and a championship banner joins your record. After the final turn, your complete run becomes a legacy score and an ending.",
+    title: "Every choice carries forward",
+    copy: "Trust, team strength, and cap flexibility shift with your decisions. Win it all and a championship banner joins your record. After the final turn, your run becomes a legacy score and an ending.",
     note: "Chase the banners, the score, and the leadership profiles.",
   },
 ];
@@ -40,10 +37,8 @@ export function CampaignIntro() {
       </div>
       <div className="fork-intro-panels">
         {steps.map((step, index) => {
-          const Icon = step.icon;
           const nextIndex = index < steps.length - 1 ? index + 1 : 0;
           return <article role="tabpanel" key={step.label}>
-            <div className="fork-intro-icon"><Icon size={24} aria-hidden="true" /></div>
             <h3>{step.title}</h3>
             <div className="fork-intro-copy"><p>{step.copy}</p><small>{step.note}</small></div>
             <label className="fork-intro-next" htmlFor={`campaign-intro-step-${nextIndex}`}>{index < steps.length - 1 ? <>Next <ArrowRight size={16} aria-hidden="true" /></> : "Start over"}</label>
