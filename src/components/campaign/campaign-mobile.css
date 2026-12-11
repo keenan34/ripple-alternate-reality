@@ -86,7 +86,7 @@
     display: none;
   }
 
-  /* Mobile Depth Chart Drawer */
+  /* Mobile Depth Chart Drawer with smooth slide-up & backdrop fade */
   .mobile-depth-drawer-layer {
     position: fixed;
     z-index: 70;
@@ -94,11 +94,13 @@
     display: block;
     visibility: hidden;
     pointer-events: none;
+    transition: visibility 0s linear 300ms;
   }
 
   .mobile-depth-drawer-layer.open {
     visibility: visible;
     pointer-events: auto;
+    transition-delay: 0s;
   }
 
   .mobile-depth-backdrop {
@@ -106,7 +108,13 @@
     inset: 0;
     border: 0;
     background: rgb(0 0 0 / 72%);
+    opacity: 0;
     cursor: pointer;
+    transition: opacity 260ms var(--ease-out);
+  }
+
+  .mobile-depth-drawer-layer.open .mobile-depth-backdrop {
+    opacity: 1;
   }
 
   .mobile-depth-drawer {
@@ -119,8 +127,14 @@
     flex-direction: column;
     overflow: hidden;
     border-top: 1px solid var(--border-strong);
-    border-radius: var(--radius) var(--radius) 0 0;
+    border-radius: 0;
     background: var(--bg);
+    transform: translateY(100%);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .mobile-depth-drawer-layer.open .mobile-depth-drawer {
+    transform: translateY(0);
   }
 
   .mobile-depth-drawer > header {
@@ -211,6 +225,23 @@
     color: var(--text-muted);
     font-size: var(--text-xs);
     font-style: normal;
+  }
+
+  .fork-split,
+  .fork-moment-main {
+    padding-left: 1.5rem;
+  }
+
+  .fork-playable,
+  .fork-moment-playable {
+    margin: 2rem 0 0 1.65rem;
+  }
+
+  .fork-branch {
+    top: -2.4rem;
+    left: -3rem;
+    width: 2.9rem;
+    height: 4rem;
   }
 
   /* Focus Shell: non-sticky stepper, edge-to-edge breathing room */

@@ -24,6 +24,21 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
+
+function runViewTransition(update: () => void) {
+  if (
+    typeof document === "undefined"
+    || !("startViewTransition" in document)
+    || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    update();
+    return;
+  }
+  (document as Document & { startViewTransition: (cb: () => void) => void }).startViewTransition(() => {
+    flushSync(update);
+  });
+}
 
 import "./campaign-mobile.css";
 
@@ -309,20 +324,24 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   }, [titleObservationKey]);
 
   function selectStrategy(id: string) {
-    setSelectedStrategyId(id);
-    setInfluence(0);
-    window.setTimeout(() => document.getElementById("commit-panel")?.scrollIntoView({ behavior: "smooth", block: "center" }), 40);
+    runViewTransition(() => {
+      setSelectedStrategyId(id);
+      setInfluence(0);
+    });
+    window.setTimeout(() => document.getElementById("commit-panel")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
   }
 
   function browseDecision(direction: -1 | 1) {
     const next = Math.max(0, Math.min(state.turnIndex, decisionCursor + direction));
     if (next === decisionCursor) return;
-    setDecisionCursor(next);
-    setSelectedStrategyId(null);
-    setActiveAdvisor(null);
-    setMobileAdvisorIndex(0);
-    setMobileStrategyIndex(0);
-    setEntering(false);
+    runViewTransition(() => {
+      setDecisionCursor(next);
+      setSelectedStrategyId(null);
+      setActiveAdvisor(null);
+      setMobileAdvisorIndex(0);
+      setMobileStrategyIndex(0);
+      setEntering(false);
+    });
     window.setTimeout(() => document.getElementById("campaign-active-desk")?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
   }
 
@@ -342,9 +361,12 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   }
 
   function showFocusView(nextView: FocusView) {
-    if (nextView === "decision") setEntering(false);
-    setView(nextView);
-    if (nextView === "decision") setMobileStrategyIndex(0);
+    if (nextView === view) return;
+    runViewTransition(() => {
+      if (nextView === "decision") setEntering(false);
+      setView(nextView);
+      if (nextView === "decision") setMobileStrategyIndex(0);
+    });
     window.requestAnimationFrame(() => {
       document.getElementById(`campaign-${nextView}-step`)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -352,10 +374,12 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
 
   function commit() {
     if (!strategy) return;
-    setState((current) => commitStrategy(current, campaign, strategy.id, influence));
-    setSelectedStrategyId(null);
-    setInfluence(0);
-    setRestored(false);
+    runViewTransition(() => {
+      setState((current) => commitStrategy(current, campaign, strategy.id, influence));
+      setSelectedStrategyId(null);
+      setInfluence(0);
+      setRestored(false);
+    });
   }
 
   function respond(response: "accept" | "decline") {
@@ -377,16 +401,18 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   function nextTurn() {
     const next = advanceCampaign(state, campaign);
     pendingTimelineAdvanceRef.current = true;
-    setState(next);
-    setDecisionCursor(next.turnIndex);
-    setSelectedStrategyId(null);
-    setInfluence(0);
-    setActiveAdvisor(null);
-    setShowBench(false);
-    setMobileAdvisorIndex(0);
-    setMobileStrategyIndex(0);
-    setEntering(false);
-    setView("brief");
+    runViewTransition(() => {
+      setState(next);
+      setDecisionCursor(next.turnIndex);
+      setSelectedStrategyId(null);
+      setInfluence(0);
+      setActiveAdvisor(null);
+      setShowBench(false);
+      setMobileAdvisorIndex(0);
+      setMobileStrategyIndex(0);
+      setEntering(false);
+      setView("brief");
+    });
   }
 
   function restart() {
@@ -933,7 +959,7 @@ function EndingRecap({ campaign, state, onFinish }: { campaign: CampaignDefiniti
     return () => window.clearTimeout(timer);
   }, [slide, reduced, last]);
   const total = useCountUp(score.total, slide === 3, reduced);
-  const advance = () => (last ? onFinish() : setSlide((value) => value + 1));
+  const advance = () => runViewTransition(() => (last ? onFinish() : setSlide((value) => value + 1)));
   return (
     <main id="main-content" className="ending-recap">
       <Image src="/campaign/war-room.png" alt="" fill priority sizes="100vw" />
