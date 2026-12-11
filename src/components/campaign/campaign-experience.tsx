@@ -401,19 +401,23 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
   }
 
   function respond(response: "accept" | "decline") {
-    setState((current) => resolveCounteroffer(current, campaign, response));
+    runViewTransition(() => {
+      setState((current) => resolveCounteroffer(current, campaign, response));
+    });
   }
 
   function signFreeAgentPlayer(agent: FreeAgent) {
-    setState((current) => signFreeAgent(current, campaign, {
-      name: agent.name,
-      number: agent.number,
-      position: agent.position,
-      blurb: agent.blurb,
-      capCost: agent.capCost,
-      effects: agent.effects,
-    }));
-    setRestored(false);
+    runViewTransition(() => {
+      setState((current) => signFreeAgent(current, campaign, {
+        name: agent.name,
+        number: agent.number,
+        position: agent.position,
+        blurb: agent.blurb,
+        capCost: agent.capCost,
+        effects: agent.effects,
+      }));
+      setRestored(false);
+    });
   }
 
   function nextTurn() {
@@ -439,14 +443,16 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
     } catch {
       // The in-memory reset below is enough when Safari blocks storage.
     }
-    setState(createCampaignState(campaign, sessionId));
-    setSelectedStrategyId(null);
-    setInfluence(0);
-    setRestored(false);
-    setDecisionCursor(0);
-    setMobileAdvisorIndex(0);
-    setMobileStrategyIndex(0);
-    setView("brief");
+    runViewTransition(() => {
+      setState(createCampaignState(campaign, sessionId));
+      setSelectedStrategyId(null);
+      setInfluence(0);
+      setRestored(false);
+      setDecisionCursor(0);
+      setMobileAdvisorIndex(0);
+      setMobileStrategyIndex(0);
+      setView("brief");
+    });
   }
 
   if (state.stage === "completed") return <CampaignEndingView campaign={campaign} state={state} onRestart={restart} />;
@@ -613,7 +619,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
                   <div className="intel-actions focus-intel-actions">
                     {turn.investigations.map((item) => {
                       const revealed = state.investigatedIds.includes(item.id);
-                      return <button type="button" className={revealed ? "revealed" : ""} disabled={revealed || state.resources.intel < item.intelCost} onClick={() => setState((current) => investigate(current, campaign, item.id))} key={item.id}><span>{revealed ? <Check size={17} /> : <FileSearch size={17} />}</span><span><strong>{item.label}</strong><small>{revealed ? item.reveal : item.description}</small></span><b>{revealed ? "Revealed" : `${item.intelCost} intel`}</b></button>;
+                      return <button type="button" className={revealed ? "revealed" : ""} disabled={revealed || state.resources.intel < item.intelCost} onClick={() => runViewTransition(() => setState((current) => investigate(current, campaign, item.id)))} key={item.id}><span>{revealed ? <Check size={17} /> : <FileSearch size={17} />}</span><span><strong>{item.label}</strong><small>{revealed ? item.reveal : item.description}</small></span><b>{revealed ? "Revealed" : `${item.intelCost} intel`}</b></button>;
                     })}
                   </div>
                 </div>
@@ -634,7 +640,7 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
                   return <button type="button" className={selectedStrategyId === item.id ? "selected" : ""} onClick={() => selectStrategy(item.id)} key={item.id}><span className="strategy-copy"><small>{item.approach}</small><strong>{item.title}</strong><p>{item.summary}</p>{item.acquisition ? <em className="strategy-scout">{item.acquisition.hint}</em> : null}</span><span className={`strategy-risk risk-${riskLabel(chance).toLowerCase()}`}><small>Forecast</small><strong>{chance}%</strong></span><ChevronRight size={20} /></button>;
                 })}
               </div>
-              {strategy ? <CommitPanel strategy={strategy} state={state} campaign={campaign} influence={influence} onInfluence={setInfluence} onCancel={() => setSelectedStrategyId(null)} onCommit={commit} /> : null}
+              {strategy ? <CommitPanel strategy={strategy} state={state} campaign={campaign} influence={influence} onInfluence={setInfluence} onCancel={() => runViewTransition(() => setSelectedStrategyId(null))} onCommit={commit} /> : null}
             </> : <div className="decision-part-locked"><LockKeyhole size={17} /><span><strong>Part 2 unlocks after your signing</strong><small>Choose a free agent above to continue the decision.</small></span></div>}
             <div className="focus-snapshot" aria-label="Current campaign state">
               {campaign.resources.slice(0, 4).map((item) => <span key={item.key} title={item.description}><small>{item.shortLabel}</small><strong>{state.resources[item.key]}</strong></span>)}

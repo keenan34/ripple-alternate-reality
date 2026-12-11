@@ -53,10 +53,37 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-::view-transition-old(root),
+@keyframes vt-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stage-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-old(root) {
+  animation: vt-out 180ms var(--ease-out) both;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 220ms;
-  animation-timing-function: var(--ease-out);
+  animation: vt-in 240ms var(--ease-out) both;
 }
 
 *,
@@ -215,12 +242,40 @@ img {
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: 500;
+  transition: color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.text-link svg,
+.back-link svg,
+.clean-story-back svg,
+.fork-moment-actions > a svg,
+.fork-cta-actions > a svg,
+.fork-intro-next svg,
+.button svg {
+  transition: transform 180ms var(--ease-out);
 }
 
 .text-link:hover,
 .back-link:hover,
 .clean-story-back:hover {
   color: var(--text);
+}
+
+.text-link:active,
+.back-link:active,
+.clean-story-back:active {
+  transform: scale(0.97);
+}
+
+.back-link:hover svg,
+.clean-story-back:hover svg {
+  transform: translateX(-3px);
+}
+
+.fork-moment-actions > a:hover svg,
+.fork-cta-actions > a:hover svg,
+.fork-intro-next:hover svg {
+  transform: translateX(3px);
 }
 
 .progress-track {
@@ -280,10 +335,15 @@ img {
   font-size: var(--text-sm);
   font-weight: 500;
   padding: var(--space-2) 0;
+  transition: color 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .site-header nav a:hover {
   color: var(--text);
+}
+
+.site-header nav a:active {
+  transform: scale(0.96);
 }
 
 .site-footer {
@@ -528,11 +588,16 @@ img {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .fork-intro-tabs label:hover {
   color: var(--text);
   border-color: var(--border-strong);
+}
+
+.fork-intro-tabs label:active {
+  transform: scale(0.97);
 }
 
 #campaign-intro-step-0:checked ~ .fork-intro-tabs label[for="campaign-intro-step-0"],
@@ -552,6 +617,7 @@ img {
 #campaign-intro-step-1:checked ~ .fork-intro-panels article:nth-child(2),
 #campaign-intro-step-2:checked ~ .fork-intro-panels article:nth-child(3) {
   display: block;
+  animation: stage-enter 260ms var(--ease-out) both;
 }
 
 .fork-intro-panels h3 {
@@ -982,6 +1048,15 @@ img {
   background: var(--surface-raised);
 }
 
+.command-decision-nav > button:active:not(:disabled),
+.campaign-command-bar > button:active:not(:disabled),
+.depth-toggle:active,
+.objective-drawer-head button:active,
+.commit-heading button:active,
+.ending-recap-skip:active {
+  transform: scale(0.94);
+}
+
 .command-decision-nav > button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
@@ -1136,10 +1211,12 @@ img {
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .depth-toggle:hover {
   border-color: var(--text);
+  background: var(--surface-raised);
 }
 
 .starting-five {
@@ -1152,6 +1229,16 @@ img {
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
+  transition: border-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.starting-five article:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.starting-five article:active {
+  transform: scale(0.97);
 }
 
 .starting-five article > a {
@@ -1530,7 +1617,15 @@ img {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.campaign-stepper button:hover:not(.active) {
+  color: var(--text);
+}
+
+.campaign-stepper button:active {
+  transform: scale(0.96);
 }
 
 .campaign-stepper button span {
@@ -1545,6 +1640,7 @@ img {
 
 .focus-stage {
   scroll-margin-top: calc(var(--header-height) + 4.5rem);
+  animation: stage-enter 260ms var(--ease-out) both;
 }
 
 .campaign-label {
@@ -1809,10 +1905,16 @@ details[open]::details-content {
   background: var(--bg);
   text-align: left;
   cursor: pointer;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .intel-actions button:hover:not(:disabled) {
   border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.intel-actions button:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .intel-actions button.revealed {
@@ -2152,6 +2254,7 @@ details[open]::details-content {
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
+  animation: stage-enter 260ms var(--ease-out) both;
 }
 
 .commit-heading {
@@ -2242,6 +2345,15 @@ details[open]::details-content {
   border: 0;
   background: transparent;
   cursor: pointer;
+  transition: background-color 140ms var(--ease-out), transform 100ms var(--ease-out);
+}
+
+.influence-control > div button:hover:not(:disabled) {
+  background: var(--surface-raised);
+}
+
+.influence-control > div button:active:not(:disabled) {
+  transform: scale(0.88);
 }
 
 .influence-control > div button:disabled {
@@ -2327,6 +2439,7 @@ details[open]::details-content {
   margin-inline: auto;
   padding-block: var(--space-6) var(--space-8);
   scroll-margin-top: calc(var(--header-height) + 4rem);
+  animation: stage-enter 280ms var(--ease-out) both;
 }
 
 .banner-celebration {
@@ -2598,6 +2711,7 @@ details[open]::details-content {
   place-items: center;
   padding: var(--space-4);
   background: rgb(0 0 0 / 76%);
+  animation: overlay-fade 200ms var(--ease-out) both;
 }
 
 .negotiation-room {
@@ -2608,6 +2722,7 @@ details[open]::details-content {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--bg);
+  animation: modal-enter 280ms var(--ease-out) both;
 }
 
 .negotiation-visual {
@@ -2777,6 +2892,7 @@ details[open]::details-content {
   gap: var(--space-4);
   justify-items: center;
   max-width: 34rem;
+  animation: stage-enter 320ms var(--ease-out) both;
 }
 
 .ending-recap-card h1 {
