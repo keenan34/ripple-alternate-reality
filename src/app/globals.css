@@ -47,8 +47,9 @@
   --reading: 44rem;
   --header-height: 3.75rem;
 
-  /* Sharp editorial geometry: 0px containers, subtle 2px on controls */
-  --radius: 2px;
+  /* Consistent, approachable radius */
+  --radius: 10px;
+  --radius-sm: 6px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -966,12 +967,13 @@ img {
   gap: var(--space-2);
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
 .command-decision-nav > button:hover:not(:disabled),
@@ -1166,11 +1168,10 @@ img {
 .player-avatar {
   position: relative;
   display: block;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.85rem;
+  height: 2.85rem;
   flex: 0 0 auto;
-  overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 50%;
   border: 1px solid var(--border-strong);
   background: var(--surface-raised);
 }
@@ -1179,21 +1180,24 @@ img {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 50%;
   object-fit: cover;
   object-position: center 18%;
 }
 
 .player-position-tag {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  padding: 1px 4px;
-  background: rgb(10 10 9 / 86%);
+  right: -2px;
+  bottom: -2px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .player-position,
@@ -1202,11 +1206,11 @@ img {
 .news-player-position,
 .ending-signing-pos {
   display: inline-grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: var(--radius);
+  border-radius: 50%;
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
   color: var(--accent);
@@ -1215,7 +1219,7 @@ img {
   font-weight: 700;
 }
 
-.starting-five article > a > span {
+.starting-five article > a > span:last-child {
   display: grid;
   min-width: 0;
   gap: 2px;
@@ -1269,7 +1273,7 @@ img {
   gap: var(--space-2);
   padding: 0 var(--space-3);
   border: 0 solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--surface);
   transition: padding 260ms var(--ease-out), border-width 200ms ease;
 }
@@ -1506,22 +1510,27 @@ img {
 
 .campaign-stepper {
   display: inline-flex;
-  gap: var(--space-2);
+  gap: 4px;
+  padding: 4px;
   margin-bottom: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .campaign-stepper button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
 }
 
 .campaign-stepper button span {
@@ -1530,7 +1539,6 @@ img {
 }
 
 .campaign-stepper button.active {
-  border-color: var(--accent);
   background: var(--surface-accent);
   color: var(--text);
 }
@@ -1604,39 +1612,37 @@ img {
   color: var(--warning);
 }
 
-/* Advisors — open editorial rows with smooth grid accordion */
+/* Advisors — clean rounded cards with smooth grid accordion */
 
 .focus-advisors {
   display: grid;
-  gap: 0;
+  gap: var(--space-2);
   margin-top: var(--space-6);
-  border-top: 1px solid var(--border);
 }
 
 .focus-advisors > .campaign-label {
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .focus-advisors > button {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.35rem minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-3);
   width: 100%;
-  padding: var(--space-4) var(--space-2);
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .focus-advisors > button:hover,
 .focus-advisors > button.open {
-  background: var(--surface);
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
 }
 
 .focus-advisors > button:active {
@@ -1645,11 +1651,11 @@ img {
 
 .advisor-avatar {
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.35rem;
+  height: 2.35rem;
   place-items: center;
-  border-radius: 0;
-  background: var(--surface);
+  border-radius: 50%;
+  background: var(--bg);
   border: 1px solid var(--border-strong);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -2046,13 +2052,12 @@ details[open]::details-content {
   background: var(--surface-accent);
 }
 
-/* Strategy Options — crisp editorial rows instead of generic rounded cards */
+/* Strategy Options — clean rounded cards */
 
 .focus-strategy-list {
   display: grid;
-  gap: 0;
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--border-strong);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
 }
 
 .focus-strategy-list > button {
@@ -2061,20 +2066,18 @@ details[open]::details-content {
   align-items: center;
   gap: var(--space-4);
   width: 100%;
-  padding: var(--space-5) var(--space-3);
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-left: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out), border-left-color 180ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
 .focus-strategy-list > button:hover {
-  background: var(--surface);
-  border-left-color: var(--border-strong);
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
 }
 
 .focus-strategy-list > button:active {
@@ -2082,7 +2085,7 @@ details[open]::details-content {
 }
 
 .focus-strategy-list > button.selected {
-  border-left-color: var(--accent);
+  border-color: var(--accent);
   background: var(--surface-accent);
 }
 
@@ -2639,7 +2642,7 @@ details[open]::details-content {
   width: 2.5rem;
   height: 2.5rem;
   place-items: center;
-  border-radius: var(--radius);
+  border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   font-family: var(--font-mono);
