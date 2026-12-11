@@ -556,7 +556,7 @@ img {
 
 .fork-exhibit img {
   object-fit: cover;
-  object-position: 72% 24%;
+  object-position: 54% 18%;
   filter: grayscale(1) contrast(1.1) brightness(0.84);
 }
 
@@ -3541,7 +3541,7 @@ details[open]::details-content {
 
   .fork-exhibit img,
   .fork-moment-art img {
-    object-position: 62% 20%;
+    object-position: 50% 16%;
   }
 
   .fork-exhibit figcaption {

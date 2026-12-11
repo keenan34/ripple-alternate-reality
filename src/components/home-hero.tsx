@@ -32,7 +32,7 @@ export function HomeHero() {
         </div>
         <figure className="fork-exhibit">
           <div>
-            <Image src="/campaign/lebron-magic-2009.jpg" alt="LeBron James rising for a jump shot over a defender in Game 2 of the 2009 Eastern Conference Finals" fill sizes="(max-width: 1050px) 94vw, 26vw" priority />
+            <Image src="/campaign/lebron-magic-2009.jpg" alt="LeBron James celebrating after his Game 2 buzzer-beater against Orlando in the 2009 Eastern Conference Finals" fill sizes="100vw" priority />
           </div>
           <figcaption>Game 2, 2009 Eastern Conference Finals</figcaption>
         </figure>
