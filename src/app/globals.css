@@ -366,15 +366,21 @@ img {
 }
 
 .fork-hero {
-  padding-block: var(--space-7) var(--space-8);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4rem, 9vh, 7rem) clamp(4.5rem, 10vh, 7.5rem);
   border-bottom: 1px solid var(--border);
 }
 
 .fork-hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
-  gap: var(--space-7);
-  align-items: center;
+  display: block;
+}
+
+.fork-hero-main {
+  position: relative;
+  z-index: 1;
+  max-width: 44rem;
 }
 
 .fork-date {
@@ -525,27 +531,43 @@ img {
 }
 
 .fork-exhibit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   margin: 0;
+  pointer-events: none;
 }
 
 .fork-exhibit > div {
-  position: relative;
-  aspect-ratio: 4 / 5;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--surface);
+  background: transparent;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 74%, transparent 100%);
+}
+
+.fork-exhibit > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(10 10 9 / 92%) 0%, rgb(10 10 9 / 74%) 46%, rgb(10 10 9 / 34%) 100%);
 }
 
 .fork-exhibit img {
   object-fit: cover;
-  object-position: center 25%;
-  filter: grayscale(1) contrast(1.12) brightness(0.88);
+  object-position: 72% 24%;
+  filter: grayscale(1) contrast(1.1) brightness(0.84);
 }
 
 .fork-exhibit figcaption {
-  margin-top: var(--space-3);
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-3);
+  margin: 0;
   color: var(--text-muted);
   font-size: var(--text-xs);
+  opacity: 0.75;
 }
 
 /* How it works */
@@ -741,8 +763,14 @@ img {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 54% 48%, #000 42%, rgb(0 0 0 / 70%) 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 76% 74% at 54% 48%, #000 42%, rgb(0 0 0 / 70%) 68%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(90deg, transparent 0%, #000 14%, #000 88%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .fork-moment-art img {
@@ -3497,7 +3525,19 @@ details[open]::details-content {
   }
 
   .fork-hero {
-    padding-block: var(--space-5) var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .fork-exhibit > div::after {
+    background: linear-gradient(180deg, rgb(10 10 9 / 58%) 0%, rgb(10 10 9 / 72%) 55%, rgb(10 10 9 / 90%) 100%);
+  }
+
+  .fork-exhibit img {
+    object-position: 62% 20%;
+  }
+
+  .fork-exhibit figcaption {
+    display: none;
   }
 
   .fork-playable {
@@ -3508,10 +3548,6 @@ details[open]::details-content {
   .fork-moment-actions .button,
   .fork-cta-actions .button {
     width: 100%;
-  }
-
-  .fork-exhibit > div {
-    aspect-ratio: 16 / 10;
   }
 
   .negotiation-visual {
