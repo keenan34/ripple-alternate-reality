@@ -3557,14 +3557,42 @@ details[open]::details-content {
     display: none;
   }
 
-  .fork-playable {
-    padding-left: var(--space-4);
+  .fork-split,
+  .fork-moment-main {
+    padding-left: 1.5rem;
+  }
+
+  .fork-playable,
+  .fork-moment-playable {
+    margin: 2rem 0 0 1.65rem;
+  }
+
+  .fork-branch {
+    top: -2.4rem;
+    left: -3rem;
+    width: 2.9rem;
+    height: 4rem;
+  }
+
+  .fork-hero-actions,
+  .fork-moment-actions,
+  .fork-cta-actions {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .fork-hero-actions,
+  .fork-moment-actions {
+    margin-left: -3.15rem;
   }
 
   .fork-hero-actions .button,
   .fork-moment-actions .button,
   .fork-cta-actions .button {
-    width: 100%;
+    width: auto;
+    min-width: 14rem;
   }
 
   .negotiation-visual {
