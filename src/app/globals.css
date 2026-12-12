@@ -2281,7 +2281,9 @@ details[open]::details-content {
 
 .strategy-risk {
   display: grid;
-  justify-items: end;
+  min-width: 4.5rem;
+  justify-items: center;
+  text-align: center;
   padding-left: var(--space-4);
   border-left: 1px solid var(--border);
 }
