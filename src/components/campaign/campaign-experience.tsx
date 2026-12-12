@@ -26,18 +26,28 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
-function runViewTransition(update: () => void) {
+function runViewTransition(update: () => void, afterUpdate?: () => void) {
   if (
     typeof document === "undefined"
     || !("startViewTransition" in document)
     || window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
     update();
+    if (afterUpdate) window.requestAnimationFrame(afterUpdate);
     return;
   }
-  (document as Document & { startViewTransition: (cb: () => void) => void }).startViewTransition(() => {
+  const transition = (document as Document & {
+    startViewTransition: (cb: () => void) => { updateCallbackDone?: Promise<void> };
+  }).startViewTransition(() => {
     flushSync(update);
   });
+  if (afterUpdate) {
+    if (transition?.updateCallbackDone) {
+      transition.updateCallbackDone.then(() => window.requestAnimationFrame(afterUpdate)).catch(() => undefined);
+    } else {
+      window.requestAnimationFrame(afterUpdate);
+    }
+  }
 }
 
 import "./campaign-mobile.css";
@@ -380,14 +390,16 @@ export function CampaignExperience({ campaign, sessionId }: { campaign: Campaign
 
   function showFocusView(nextView: FocusView) {
     if (nextView === view) return;
-    runViewTransition(() => {
-      if (nextView === "decision") setEntering(false);
-      setView(nextView);
-      if (nextView === "decision") setMobileStrategyIndex(0);
-    });
-    window.requestAnimationFrame(() => {
-      document.getElementById(`campaign-${nextView}-step`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    runViewTransition(
+      () => {
+        if (nextView === "decision") setEntering(false);
+        setView(nextView);
+        if (nextView === "decision") setMobileStrategyIndex(0);
+      },
+      () => {
+        document.getElementById("campaign-active-desk")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+    );
   }
 
   function commit() {

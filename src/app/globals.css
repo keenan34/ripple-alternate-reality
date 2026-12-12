@@ -1649,6 +1649,7 @@ img {
   width: min(calc(100% - 2.5rem), var(--reading));
   margin-inline: auto;
   padding-block: var(--space-6) var(--space-8);
+  scroll-margin-top: calc(var(--header-height) + 3.5rem);
 }
 
 .campaign-stepper {
