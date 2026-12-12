@@ -22,7 +22,8 @@
   --surface-warning: #1c1810;
 
   /* Typography */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-display-face), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-record), ui-monospace, "Cascadia Mono", monospace;
 
   /* Type scale (minimum 12px / 0.75rem) */
@@ -107,6 +108,12 @@ body {
   font-size: var(--text-base);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 button,
@@ -318,9 +325,11 @@ img {
 }
 
 .site-brand {
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
   font-weight: 800;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
+  line-height: 1;
   color: var(--text);
 }
 
@@ -386,10 +395,11 @@ img {
 
 .fork-date {
   margin: 0 0 var(--space-6);
-  font-size: clamp(3.25rem, 8.5vw, 7rem);
-  font-weight: 900;
-  line-height: 0.94;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 9.5vw, 8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
 }
 
 .fork-date span {
@@ -1695,6 +1705,7 @@ img {
 }
 
 .focus-brief .focus-stage-heading h2 {
+  font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: 500;
   line-height: 1.5;

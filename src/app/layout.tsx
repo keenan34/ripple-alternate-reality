@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, Spline_Sans_Mono } from "next/font/google";
+import { Barlow_Condensed, DM_Sans, Spline_Sans_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display-face",
+});
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-body-face" });
 const splineMono = Spline_Sans_Mono({ subsets: ["latin"], variable: "--font-record" });
 
 const title = "RIPPLE | Alternate History, Under Pressure";
@@ -36,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${splineMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${barlowCondensed.variable} ${dmSans.variable} ${splineMono.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
