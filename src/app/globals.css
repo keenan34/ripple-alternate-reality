@@ -1027,7 +1027,8 @@ img {
 .command-identity {
   display: flex;
   min-width: 0;
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  overflow: hidden;
   align-items: center;
   gap: var(--space-3);
 }
@@ -1065,6 +1066,7 @@ img {
 
 .command-decision-nav {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: var(--space-2);
 }
@@ -1072,6 +1074,7 @@ img {
 .command-decision-nav > button,
 .campaign-command-bar > button {
   display: inline-flex;
+  flex: 0 0 auto;
   min-height: 2.25rem;
   align-items: center;
   gap: var(--space-2);
@@ -1082,6 +1085,7 @@ img {
   color: var(--text);
   font-size: var(--text-xs);
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
