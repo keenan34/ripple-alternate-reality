@@ -1141,11 +1141,19 @@ img {
   border-color: var(--accent) !important;
   background: var(--surface-accent) !important;
   color: var(--text) !important;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.campaign-scorebug svg {
+  flex: 0 0 auto;
+  color: var(--accent);
 }
 
 .campaign-scorebug strong {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .campaign-resume {
@@ -2286,10 +2294,13 @@ details[open]::details-content {
   font-variant-numeric: tabular-nums;
 }
 
-.risk-low strong { color: var(--positive); }
-.risk-moderate strong { color: var(--warning); }
-.risk-high strong,
-.risk-longshot strong { color: var(--negative); }
+.risk-controlled strong { color: var(--positive); }
+.risk-contested strong { color: var(--warning); }
+.risk-volatile strong { color: var(--negative); }
+
+.risk-controlled { border-left-color: var(--positive); }
+.risk-contested { border-left-color: var(--warning); }
+.risk-volatile { border-left-color: var(--negative); }
 
 /* Commitment Panel */
 
