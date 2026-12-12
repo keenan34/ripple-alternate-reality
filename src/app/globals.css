@@ -362,6 +362,7 @@ img {
    ========================================================================== */
 
 .fork-home {
+  overflow-x: clip;
   background: var(--bg);
 }
 
@@ -707,7 +708,6 @@ img {
 .fork-moment {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   display: block;
   padding-block: clamp(3rem, 6vh, 4.5rem);
   border-top: 1px solid var(--border);
@@ -3537,6 +3537,15 @@ details[open]::details-content {
   .fork-exhibit > div::after,
   .fork-moment-art::after {
     background: linear-gradient(180deg, rgb(10 10 9 / 58%) 0%, rgb(10 10 9 / 74%) 55%, rgb(10 10 9 / 92%) 100%);
+  }
+
+  .fork-moment-art {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
   }
 
   .fork-exhibit img,
